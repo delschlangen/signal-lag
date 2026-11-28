@@ -47,8 +47,9 @@ shows a real, published snapshot — never synthetic or demo content. Hosting is
    coverage, and enriches them via **Semantic Scholar** (citation counts, outgoing
    references, author ids + affiliations, TLDRs, influential-citation counts, venue),
    **OpenReview** (venue papers + peer-review scores), and **lab/blog RSS** (a
-   capability-leading signal). (OpenAlex is configured but currently unreachable from
-   the CI runner; Semantic Scholar supplies its signals instead.) Cached in local SQLite; rate-limited with backoff. All
+   capability-leading signal). (OpenAlex is configured but **disabled** — it
+   began rate-limiting the refresh into an hours-long backoff grind, so Semantic
+   Scholar supplies its signals instead.) Cached in local SQLite; rate-limited with backoff. All
    sources are fail-soft — one being down just omits its signal.
 2. **Topic modeling via embeddings** — embeds every abstract (sentence-transformers
    `all-MiniLM-L6-v2`, with a TF-IDF+SVD fallback), then **discovers emergent topics**
@@ -73,7 +74,7 @@ shows a real, published snapshot — never synthetic or demo content. Hosting is
    detector, and a **safety-impact leaderboard** (the safety papers capability builders
    actually cite). Citation *velocity* (movers/sleepers) is rebuilt from signal-lag's own
    weekly snapshots of per-paper citation totals, since OpenAlex's yearly series is
-   unreachable from the CI runner.
+   unavailable while that source is disabled.
 6. **Divergence layer (the headline product)** — per configured capability↔safety
    pairing, flags where capability is accelerating but the paired safety topic is flat —
    with volume-balance vs growth-balance made explicit, **high-confidence volumes** next
@@ -134,9 +135,13 @@ source being down or rate-limited just omits its signal):
   **references** (for citation-flow verification and the cross-pollination matrix),
   stable author ids + **affiliations** (the research-ecosystem view), TLDR summaries,
   **influential**-citation counts, venue, and fields of study.
-- **OpenAlex** *(configured, currently dormant)* — unreachable from the CI runner;
-  Semantic Scholar supplies its signals instead. Citation *velocity* is rebuilt from
-  signal-lag's own weekly snapshots of per-paper totals.
+- **OpenAlex** *(configured, disabled)* — the client is retained but switched off. It
+  went from cleanly unreachable in CI (a harmless instant no-op) to rate-limiting, which
+  turned the dormant pass into an hours-long per-paper backoff grind that killed two
+  weekly refreshes. Semantic Scholar supplies its signals instead, so **no OpenAlex data
+  appears in any published snapshot**. Citation *velocity* is rebuilt from signal-lag's
+  own weekly snapshots of per-paper totals. Re-enabling it (`ingestion.openalex_enabled`)
+  now also gets a wall-clock budget and a consecutive-failure breaker.
 - **OpenReview** *(optional, config-gated)* — venue papers (e.g. ICLR/NeurIPS) added
   as records with peer-**review scores**, a quality/heat signal papers-only sources lack.
 - **Lab/blog RSS** *(optional, config-gated)* — posts from major labs (Anthropic,
@@ -207,7 +212,7 @@ threshold — both tunable in YAML.
   the trend is computed (`sentiment.llm_verify`; bounded to that subset, fail-soft).
 - **Citation-flow verification:** the cross-silo "borrowing" claim is checked against
   **real citation references** (each paper's outgoing bibliography, by arXiv id, from
-  **Semantic Scholar** — OpenAlex is unreachable from the CI runner) — a capability/applied
+  **Semantic Scholar** — OpenAlex is disabled) — a capability/applied
   paper that *actually cites* a core safety paper, not one that just shares its vocabulary.
   **Positive-only**: a verified citation is strong evidence; *absence is inconclusive*,
   never "they ignore safety work" (`citation_flow.enabled`).
@@ -622,11 +627,47 @@ python -m pytest tests/ -q
 
 ---
 
+## Citation
+
+If you use signal-lag — the tool, the method, or a figure from it — please cite it.
+Machine-readable metadata lives in [`CITATION.cff`](CITATION.cff), which GitHub renders
+as a **"Cite this repository"** button in the sidebar.
+
+<!-- DOI-BADGE-PLACEHOLDER: replaced with the Zenodo concept-DOI badge once the first
+     release is archived. The concept DOI always resolves to the latest version. -->
+
+```bibtex
+@software{schlangen_signal_lag,
+  author  = {Schlangen, Del},
+  title   = {signal-lag: patent-landscape-style foresight on AI-safety research},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/delschlangen/signal-lag}
+}
+```
+
+**What a citation covers.** The archive is for the **software and the method** — not for
+the data as a current dataset. signal-lag refreshes weekly, so any archived release is a
+**frozen snapshot**: its `data/` directory reflects the corpus as of the release date and
+is out of date the following Monday. Cite the archive to pin the method and the code you
+actually ran; link the
+[live dashboard](https://signal-lag-aw6rmrmp65nit9m9f8wmcq.streamlit.app) for current
+numbers.
+
+**What a citation does not imply.** The Foresight-Gap output is **machine-generated
+candidate hypotheses** derived from publication-metadata proxies. It is not peer-reviewed,
+not a measurement of real-world capability or harm, and not a set of predictions. The
+divergence signal measures *research attention*, not research success. Please read
+[Limitations](#limitations) before citing any specific number, and treat the risk cards as
+prompts for analysis rather than findings.
+
+---
+
 ## License
 
 **[MIT](LICENSE)** — free to use, copy, modify, and redistribute (including commercially),
 with attribution. Fork it, deploy your own, retune the taxonomy/context, build on it.
 
 The **code** is MIT-licensed. The **data** it surfaces comes from third parties under
-their own terms — arXiv, OpenAlex, Semantic Scholar, OpenReview, and the labs' blogs —
-so respect those sources' licenses and rate limits when you run your own copy.
+their own terms — arXiv, Semantic Scholar, OpenReview, and the labs' blogs — so respect
+those sources' licenses and rate limits when you run your own copy.

@@ -2568,8 +2568,8 @@ with tab_sources:
             st.markdown("**💤 Sleepers (early-heat)**")
             _render_cites("sleepers")
     else:
-        st.caption("📊 OpenAlex's year-by-year citation series is unreachable from the "
-                   "refresh runner, so the classic movers view is hidden. Per-paper citation "
+        st.caption("📊 OpenAlex's year-by-year citation series is unavailable — that "
+                   "source is disabled — so the classic movers view is hidden. Per-paper citation "
                    "counts and the **citation-verified borrowing** in Foresight come from "
                    "Semantic Scholar — and week-over-week velocity is rebuilt from our own "
                    "snapshots below once two refreshes of history exist.")
@@ -2784,9 +2784,11 @@ All free, all **fail-soft** (a source being down just omits its signal):
 - **Semantic Scholar** — citation counts, outgoing **references** (citation-flow +
   cross-pollination), stable author ids + **affiliations** (research ecosystem), TLDRs,
   *influential*-citation counts, venue, fields of study.
-- **OpenAlex** *(configured, dormant)* — unreachable from the refresh runner; Semantic
-  Scholar supplies its signals, and citation *velocity* is rebuilt from signal-lag's own
-  weekly snapshots of per-paper totals.
+- **OpenAlex** *(configured, disabled)* — the client is retained but switched off: it went
+  from cleanly unreachable in CI to rate-limiting, which turned the dormant pass into an
+  hours-long backoff grind that killed two weekly refreshes. **No OpenAlex data appears in
+  any published snapshot.** Semantic Scholar supplies its signals, and citation *velocity* is
+  rebuilt from signal-lag's own weekly snapshots of per-paper totals.
 - **Semantic Scholar** — TLDRs, *influential*-citation counts, venue, fields.
 - **OpenReview** — venue papers + peer-review scores, added as papers.
 - **Lab/blog RSS** — posts from major labs as a *capability-leading* signal (kept separate from paper velocity).
@@ -2820,7 +2822,8 @@ enough recent volume (a floor that suppresses noisy tiny-count topics).
 
 ### 6. Citation dynamics
 From signal-lag's own weekly snapshots of per-paper citation totals (OpenAlex's yearly
-series being unreachable): **rapid recent growth**, and **sleepers** — papers that
+series being unavailable while that source is disabled): **rapid recent growth**, and
+**sleepers** — papers that
 were quiet early but are now accruing most of their citations (early-heat signals).
 
 ### 7. Author / institution flow
@@ -2902,7 +2905,7 @@ fail-soft (no API key ⇒ the prior behavior, unchanged):
   and false positives are downgraded before the trend is computed. Bounded to that subset.
 - **Citation-FLOW, not just citation-heat.** The cross-silo "borrowing" story is verified
   against **real citation references** (each paper's outgoing bibliography, by arXiv id, from
-  **Semantic Scholar** — OpenAlex is unreachable from the CI runner) — a capability/applied
+  **Semantic Scholar** — OpenAlex is disabled) — a capability/applied
   paper that *actually cites* a core safety paper, not one that merely shares its vocabulary.
   Surfaced **positive-only**: a verified citation is strong evidence; *absence is
   inconclusive*, never "they ignore it" (the cited work may sit outside our sample).
