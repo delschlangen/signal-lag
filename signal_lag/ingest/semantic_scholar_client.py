@@ -21,6 +21,7 @@ import time
 
 import requests
 
+from .. import USER_AGENT
 from ..models import Paper
 
 log = logging.getLogger("signal_lag.s2")
@@ -47,7 +48,7 @@ class SemanticScholarClient:
         self.batch_size = batch_size
         self.request_delay = request_delay
         self.session = session or requests.Session()
-        self.session.headers.update({"User-Agent": "signal-lag/0.1"})
+        self.session.headers.update({"User-Agent": USER_AGENT})
         if api_key:
             self.session.headers.update({"x-api-key": api_key})
 

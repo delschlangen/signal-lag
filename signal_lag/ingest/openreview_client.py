@@ -20,6 +20,7 @@ import time
 
 import requests
 
+from .. import USER_AGENT
 from ..models import Author, Paper
 
 log = logging.getLogger("signal_lag.openreview")
@@ -39,7 +40,7 @@ class OpenReviewClient:
     def __init__(self, request_delay: float = 1.0, session: requests.Session | None = None):
         self.request_delay = request_delay
         self.session = session or requests.Session()
-        self.session.headers.update({"User-Agent": "signal-lag/0.1"})
+        self.session.headers.update({"User-Agent": USER_AGENT})
 
     def _get(self, params: dict) -> dict | None:
         for attempt, wait in enumerate([0, 5, 15]):

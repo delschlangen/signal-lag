@@ -2,31 +2,40 @@ cff-version: 1.2.0
 message: "If you use signal-lag in your work, please cite it as below."
 title: "signal-lag: patent-landscape-style foresight on AI-safety research"
 abstract: >-
-  signal-lag tracks topic velocity, citation dynamics, and sentiment across the
-  AI research literature to surface where safety attention lags capability. It
-  adds an LLM (Claude) analysis layer and a Foresight Gap synthesis that crosses
-  research-trend signals with broader societal context to surface novel
-  cross-domain risks, web-verified against current coverage. Runs as a live
-  Streamlit dashboard on real arXiv, OpenAlex, Semantic Scholar, OpenReview, and
-  lab-blog data, auto-refreshed weekly.
+  signal-lag tracks topic velocity, citation dynamics, and sentiment across the AI
+  research literature to surface where safety attention lags capability. Its spine is
+  the capability-vs-safety divergence: for paired topics (e.g. agentic capability vs
+  agentic monitoring) it measures whether capability work is accelerating while the
+  paired safety work stays flat. On top of that signal, a Claude analysis layer
+  synthesizes scored, web-verified risk hypotheses, re-classifies them by the misuse
+  they could enable, develops scenarios, and benchmarks them against real-world
+  incidents. It runs as a live Streamlit dashboard on real arXiv, Semantic Scholar,
+  OpenReview, and lab-blog data, auto-refreshed weekly by a GitHub Action. Output is
+  machine-generated candidate hypotheses for an analyst to pressure-test, derived from
+  publication-metadata proxies — not measurements of real-world capability or harm, and
+  not peer-reviewed findings. This archived version is a frozen snapshot of a
+  continuously updated tool; see the repository for the current state.
 type: software
+version: 1.0.0
+date-released: 2026-11-28
 authors:
   - family-names: Schlangen
     given-names: Del
     orcid: "https://orcid.org/0009-0005-5116-9564"
+url: "https://signal-lag-aw6rmrmp65nit9m9f8wmcq.streamlit.app"
 repository-code: "https://github.com/delschlangen/signal-lag"
-url: "https://github.com/delschlangen/signal-lag"
 license: MIT
+license-url: "https://github.com/delschlangen/signal-lag/blob/main/LICENSE"
 keywords:
   - AI safety
   - AI alignment
   - AI governance
+  - emerging risks
   - foresight
   - horizon scanning
   - technology forecasting
   - scientometrics
   - research intelligence
   - arXiv
-  - OpenAlex
   - embeddings
   - large language models

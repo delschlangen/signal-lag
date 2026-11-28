@@ -11,6 +11,7 @@ import time
 
 import requests
 
+from .. import USER_AGENT
 from ..models import Paper
 
 log = logging.getLogger("signal_lag.openalex")
@@ -30,7 +31,8 @@ class OpenAlexClient:
         self.request_delay = request_delay
         self.backoff_schedule = backoff_schedule or [2, 4, 8, 16]
         self.session = session or requests.Session()
-        self.session.headers.update({"User-Agent": "signal-lag/0.1 (mailto:%s)" % mailto})
+        ua = USER_AGENT + ((" (mailto:%s)" % mailto) if mailto else "")
+        self.session.headers.update({"User-Agent": ua})
 
     def _get(self, url: str) -> dict | None:
         params = {"mailto": self.mailto} if self.mailto else {}

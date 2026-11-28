@@ -14,6 +14,7 @@ from typing import Iterator
 
 import requests
 
+from .. import USER_AGENT
 from ..models import Author, Paper
 
 log = logging.getLogger("signal_lag.arxiv")
@@ -35,7 +36,7 @@ class ArxivClient:
         self.request_delay = request_delay
         self.backoff_schedule = backoff_schedule or [2, 4, 8, 16]
         self.session = session or requests.Session()
-        self.session.headers.update({"User-Agent": "signal-lag/0.1 (research foresight tool)"})
+        self.session.headers.update({"User-Agent": USER_AGENT})
         self._last_request_ts: float | None = None
 
     def _throttle(self) -> None:
