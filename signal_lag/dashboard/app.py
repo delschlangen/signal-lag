@@ -3151,11 +3151,16 @@ with st.sidebar:
             f"**🆕 Top new risk this refresh:** {_newr[0]}",
             _risk_substance(_newr[0]))
 
-    _bench = (snap.get("incidents") or {}).get("benchmark") or []
+    # Same evidence-of-absence trap as render_incidents_section: the benchmark is derived
+    # from research momentum and is non-empty even when the incident search never ran, in
+    # which case every vector scores 0 incidents and reads as "foresight lead ... no public
+    # incidents yet". In the always-visible sidebar that is the most prominent place the
+    # tool could assert something false about the world, so require a retrieved incident.
+    _recs = (snap.get("incidents") or {}).get("records") or []
+    _bench = (snap.get("incidents") or {}).get("benchmark") or [] if _recs else []
     _hot = next((b for b in _bench if b.get("quadrant") == "materializing"),
                 next((b for b in _bench if b.get("quadrant") == "foresight lead"), None))
     if _hot:
-        _recs = (snap.get("incidents") or {}).get("records") or []
         _latest_inc = next((r for r in _recs if r.get("harm_key") == _hot.get("key")), None)
         if _hot.get("quadrant") == "materializing":
             _hot_sowhat = (
