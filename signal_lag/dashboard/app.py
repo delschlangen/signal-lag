@@ -342,6 +342,31 @@ meta = snap["meta"]
 st.caption("🔎 " + provenance_line(meta) + "  ·  _all figures trace to this snapshot; "
            "no page-load API calls_")
 
+# --- Honest banner when the Claude layer produced nothing for this snapshot. -------------
+# Every LLM pass is fail-soft, which is right for one bad call but meant a total outage
+# (e.g. an exhausted API credit balance) published a degraded snapshot while the weekly
+# workflow still reported success -- so nothing anywhere said the headline features were
+# missing. Falling back to templated text silently is what let that run unnoticed.
+_llm_missing = [
+    name for name, present in (
+        ("analytical headline & per-tab reads", bool(snap.get("analysis"))),
+        ("Foresight Gap synthesis", bool((snap.get("weekly") or {}).get("foresight_gap"))),
+        ("tag-precision audit", bool(snap.get("tag_audit"))),
+        ("incident benchmark", bool((snap.get("incidents") or {}).get("records"))),
+    ) if not present
+]
+if len(_llm_missing) >= 2:
+    st.warning(
+        "**The Claude analysis layer did not run for this snapshot.** Missing: "
+        + "; ".join(_llm_missing)
+        + ". The data pipeline (volumes, divergence, citation dynamics, sentiment) is "
+        "unaffected and everything below it is real — but the LLM-written layers are "
+        "absent, and where text is shown it is the data-derived templated fallback, not "
+        "Claude's. The usual cause is a missing or out-of-credit `ANTHROPIC_API_KEY` in "
+        "the refresh workflow; each pass fails soft, so the weekly run still reports "
+        "success. Check the newest **Weekly data refresh** log for `Claude call failed`.",
+        icon="⚠️")
+
 # Per-tab week-over-week deltas (#39), computed once from the previous snapshot.
 _DELTAS = alerts.tab_deltas(snap, prev)
 
@@ -1254,21 +1279,27 @@ def render_velocity_overall():
     else:
         st.caption("No inflection data.")
 
-    # --- Momentum vs. expected (#14): this week's volume against the quarterly baseline. ---
+    # --- This week's volume by topic (#14). Deliberately a ranking, not an anomaly test. ---
+    # The quarterly series is a CAPPED stratified sample (ingestion.max_per_period, 150 per
+    # category per quarter) while the recent window gets a separate near-complete top-up pull
+    # (weekly.recent_topup_days at up to 2000/category). A week-vs-quarter ratio therefore
+    # measures that sampling difference, not research momentum: scaled against the quarterly
+    # baseline every topic reads as a +2,000-6,000% "spike". Restoring a real anomaly test
+    # needs a per-week counts history in the snapshot, which does not exist yet.
     wd = weekly_block(snap).get("window_days", 7)
     mom = alerts.weekly_momentum(snap, window_days=wd)
     if mom:
         st.divider()
-        st.markdown(f"#### 📊 This week vs. expected — momentum (last {wd} days)")
-        st.caption("Each topic's actual count this week against the count expected from its "
-                   "recent quarterly baseline (scaled to the window). **z** is a Poisson "
-                   "deviation (√expected) — |z| ≳ 2 is an anomalous spike/lull, not ordinary "
-                   "weekly noise.")
+        st.markdown(f"#### 📊 This week's volume by topic (last {wd} days)")
+        st.caption(f"Tagged papers per topic over the last {wd} days — a **within-week "
+                   "ranking only**. These counts are *not* comparable to the per-quarter "
+                   "numbers above: quarterly ingestion is capped at a stratified sample per "
+                   "category per quarter, while the recent window gets a separate "
+                   "near-complete top-up pull. Comparing the two would measure the sampling "
+                   "difference, not momentum, so no spike/lull call is made here.")
         mdf = pd.DataFrame([
-            {"Topic": lbl(snap, m["topic_key"]), "This week": m["actual"],
-             "Expected": m["expected"], "Δ%": f"{m['pct']:+.0f}%", "z": f"{m['z']:+.1f}",
-             "": ("🔥" if m["z"] >= 2 else ("❄️" if m["z"] <= -2 else ""))}
-            for m in mom
+            {"Topic": lbl(snap, m["topic_key"]), "This week": m["actual"]}
+            for m in sorted(mom, key=lambda r: r["actual"], reverse=True)
         ])
         st.dataframe(mdf, width="stretch", hide_index=True)
 
@@ -2311,9 +2342,22 @@ def render_incidents_section():
     inc = snap.get("incidents") or {}
     bench = inc.get("benchmark") or []
     records = inc.get("records") or []
-    if not bench:
-        st.warning("No incident benchmark in this snapshot. It populates on a refresh with "
-                   "the incidents pass enabled (`analysis.incidents`).", icon="🔌")
+    # The benchmark is derived from research momentum, so it is non-empty even when the
+    # incident web search never ran. In that case every n_incidents is 0 and EVERY harm
+    # vector falls into "foresight lead" / "quiet" -- i.e. the tool would assert "research
+    # accelerating, no public incidents yet" about things like jailbreaks, which is a false
+    # claim about the world rather than a finding. A failed search is not evidence of
+    # absence, so the benchmark is withheld unless at least one incident was retrieved.
+    if not bench or not records:
+        st.warning(
+            "**Incident benchmark withheld for this snapshot** \u2014 the incident search "
+            "returned nothing, so there is no evidence of absence to report. Every harm "
+            "vector would show 0 incidents and therefore land in 🎯 *foresight lead* "
+            "(\"research accelerating, no public incidents yet\"), which would overstate "
+            "this tool's predictive edge: it would assert there are no known incidents for "
+            "categories that plainly have them. The pass needs `ANTHROPIC_API_KEY` with "
+            "`analysis.incidents` enabled on a refresh.",
+            icon="🔌")
         return
     leads = [b for b in bench if b["quadrant"] == "foresight lead"]
     if leads:
@@ -2789,8 +2833,9 @@ All free, all **fail-soft** (a source being down just omits its signal):
   hours-long backoff grind that killed two weekly refreshes. **No OpenAlex data appears in
   any published snapshot.** Semantic Scholar supplies its signals, and citation *velocity* is
   rebuilt from signal-lag's own weekly snapshots of per-paper totals.
-- **Semantic Scholar** — TLDRs, *influential*-citation counts, venue, fields.
-- **OpenReview** — venue papers + peer-review scores, added as papers.
+- **OpenReview** *(enabled, currently returning nothing)* — venue papers + peer-review
+  scores, added as papers. The published snapshot is 100% arXiv; see `meta.source_counts`
+  in the data-provenance line above.
 - **Lab/blog RSS** — posts from major labs as a *capability-leading* signal (kept separate from paper velocity).
 
 ### 2. Sampling
@@ -2883,7 +2928,7 @@ the aperture; human judgment goes on top.
 ### 11. "This week" lens + History
 The quarterly view above is the slow-moving baseline. Two layers make the tool
 longitudinal and timely:
-- **This week** — a toggle on the **Summary** and **Foresight Gap** tabs analyzes *only*
+- **This week** — a toggle on the **Summary**, **Divergence**, **Velocity**, **Sentiment** and **Foresight Gap** tabs analyzes *only*
   the papers submitted in the last `window_days` (default 7): topic counts, a focused
   Claude "what landed this week" read, notable papers, and a full (web-verified) this-week
   Foresight Gap. The quarterly charts are unaffected; an extra recent-window arXiv pull
@@ -3105,38 +3150,6 @@ with st.sidebar:
         _bluf_item(
             f"**🆕 Top new risk this refresh:** {_newr[0]}",
             _risk_substance(_newr[0]))
-
-    _mom = alerts.weekly_momentum(snap, window_days=weekly_block(snap).get("window_days", 7))
-    _spike = next((m for m in _mom if abs(m["z"]) >= 2), None)
-    if _spike:
-        _sk = _spike["topic_key"]
-        _sname = lbl(snap, _sk)
-        _in_top_pair = bool(_flagged) and _sk in (_flagged[0].get("capability_topic"),
-                                                  _flagged[0].get("safety_topic"))
-        if _sk in SAFETY_KEYS:
-            _spike_sowhat = (
-                f"{_sname} papers ran ~{abs(_spike['pct']):.0f}% above their normal weekly "
-                "rate. "
-                + ("That is the *safety side of the widest gap above* — if the surge holds "
-                   "for several weeks, the gap starts closing; if it's a one-week burst, "
-                   "the balance doesn't change."
-                   if _in_top_pair else
-                   "A safety surge only shifts the balance if it holds for several weeks — "
-                   "one strong week of papers is attention, not progress."))
-        elif _sk in CAPABILITY_KEYS:
-            _spike_sowhat = (
-                f"Capability work in {_sname} is running far above its baseline"
-                + (" — and it's the fast side of the widest safety gap, so that gap is "
-                   "actively widening this week." if _in_top_pair else
-                   ". If its paired safety topic doesn't follow within a few weeks, this "
-                   "becomes a new safety-lag alert."))
-        else:
-            _spike_sowhat = (f"{_sname} activity is far outside its normal weekly range — "
-                             "an inflection is forming there right now.")
-        _bluf_item(
-            f"**📊 Biggest weekly anomaly:** {_sname} "
-            f"({_spike['pct']:+.0f}%, z {_spike['z']:+.1f})",
-            _spike_sowhat)
 
     _bench = (snap.get("incidents") or {}).get("benchmark") or []
     _hot = next((b for b in _bench if b.get("quadrant") == "materializing"),

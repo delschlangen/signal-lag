@@ -5,9 +5,11 @@ render on the current snapshot immediately (no refresh needed) and are trivially
 unit-testable. Three signals:
 
 - ``monitoring_debt``      (#3)  — cumulative capability-minus-safety backlog per pairing.
-- ``weekly_momentum``      (#14) — this week's per-topic volume vs. the quarterly-baseline
-                                   expectation (a Poisson-style deviation), to tell a normal
-                                   week from an anomalous spike.
+- ``weekly_momentum``      (#14) — this week's per-topic volume, with a quarterly-baseline
+                                   expectation that is NOT a calibrated anomaly test. See the
+                                   function's own docstring: the two series are sampled
+                                   differently, so ``pct``/``z`` are not comparable and the
+                                   dashboard renders the volume ranking only.
 - ``false_confidence_alerts`` (#13) — capability rising + self-criticism falling + paired
                                    safety flat: possible premature-deployment overconfidence.
 """
@@ -56,12 +58,25 @@ def monitoring_debt(snapshot: dict) -> list[dict]:
 
 
 def weekly_momentum(snapshot: dict, window_days: int = 7, recent_periods: int = 2) -> list[dict]:
-    """This week's per-topic count vs. the quarterly-baseline expectation (#14).
+    """This week's per-topic count, with a quarterly-baseline expectation (#14).
 
-    Expected weekly count = (mean papers/quarter over the last ``recent_periods`` quarters)
-    scaled to the window; deviation is reported as a percentage and a Poisson z-score
-    (z = (actual − expected)/√expected), so a genuine spike is distinguished from ordinary
-    weekly volume. Returns rows sorted by z descending. Empty if there is no weekly block.
+    ``actual`` is sound and is what the dashboard shows. ``expected``, ``pct`` and ``z`` are
+    NOT calibrated anomaly measures and must not be presented as one.
+
+    Why: the quarterly series is a *capped* stratified sample — ingestion pulls at most
+    ``ingestion.max_per_period`` papers per category per quarter (150) — while the recent
+    window additionally receives a near-complete top-up pull (``weekly.recent_topup_days``
+    at up to 2000/category). The week therefore has far denser coverage than the quarter it
+    is scaled against, so the ratio measures that sampling difference, not research
+    momentum. On real snapshots this makes every topic read as a +2,000-6,000% spike with
+    z between +45 and +200, which is why the dashboard renders a plain volume ranking and
+    makes no spike/lull call.
+
+    The fields are retained (rather than removed) so a future refresh can persist a
+    per-week counts history and compute ``expected`` from the last N complete weeks inside
+    the top-up-covered window, which would restore a real Poisson test.
+
+    Returns rows sorted by z descending. Empty if there is no weekly block.
     """
     weekly = (snapshot.get("weekly") or {}).get("counts_by_key") or {}
     by_topic, periods = _counts_by_topic(snapshot)

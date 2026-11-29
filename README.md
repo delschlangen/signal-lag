@@ -46,8 +46,9 @@ shows a real, published snapshot — never synthetic or demo content. Hosting is
    `cs.CY`, `cs.CV`) over a configurable window, **stratified by quarter** for even time
    coverage, and enriches them via **Semantic Scholar** (citation counts, outgoing
    references, author ids + affiliations, TLDRs, influential-citation counts, venue),
-   **OpenReview** (venue papers + peer-review scores), and **lab/blog RSS** (a
-   capability-leading signal). (OpenAlex is configured but **disabled** — it
+   and **lab/blog RSS** (a capability-leading signal). (**OpenReview** is configured and
+   enabled but has so far returned no records, so the published snapshot is 100% arXiv —
+   `meta.source_counts`. OpenAlex is configured but **disabled** — it
    began rate-limiting the refresh into an hours-long backoff grind, so Semantic
    Scholar supplies its signals instead.) Cached in local SQLite; rate-limited with backoff. All
    sources are fail-soft — one being down just omits its signal.
@@ -142,7 +143,7 @@ source being down or rate-limited just omits its signal):
   appears in any published snapshot**. Citation *velocity* is rebuilt from signal-lag's
   own weekly snapshots of per-paper totals. Re-enabling it (`ingestion.openalex_enabled`)
   now also gets a wall-clock budget and a consecutive-failure breaker.
-- **OpenReview** *(optional, config-gated)* — venue papers (e.g. ICLR/NeurIPS) added
+- **OpenReview** *(enabled, currently returning nothing)* — venue papers (e.g. ICLR/NeurIPS) added
   as records with peer-**review scores**, a quality/heat signal papers-only sources lack.
 - **Lab/blog RSS** *(optional, config-gated)* — posts from major labs (Anthropic,
   OpenAI, DeepMind, …) as a **capability-leading** signal, shown separately from paper
@@ -339,19 +340,25 @@ foresight). Fail-soft like the rest of the Claude layer.
 ## Install
 
 ```bash
-# Core: runs the whole pipeline + dashboard using built-in fallbacks
+# Core: the dashboard + the data pipeline, using built-in fallbacks
 pip install -r requirements.txt
 
-# Optional: best-quality backends (sentence-transformers + HDBSCAN; heavier)
+# Optional: best-quality backends, lab/blog RSS, and the Claude layer
+#   (sentence-transformers, HDBSCAN, feedparser, anthropic; heavier)
 pip install -r requirements-full.txt
 ```
 
 `sentence-transformers` and `hdbscan` are the **preferred** backends. If
 sentence-transformers (or its model download) is unavailable, the embedder
 **automatically falls back** to a local scikit-learn TF-IDF + SVD vectorizer; if
-HDBSCAN is unavailable it falls back to k-means. The whole pipeline therefore runs
-even with only the core install, and even fully offline. The heavy backends are
-kept out of the default install so the hosted app stays lightweight.
+HDBSCAN is unavailable it falls back to k-means. The heavy backends are kept out of
+the default install so the hosted app stays lightweight.
+
+Two capabilities have **no fallback** and need `requirements-full.txt`: `feedparser`
+(lab/blog RSS, and therefore the lab-announcement → safety-response lag view) and
+`anthropic` (the whole Claude analysis and Foresight layer). With only the core install
+the embedding and clustering pipeline runs end to end and fully offline, but those two
+layers are skipped.
 
 ---
 
@@ -417,7 +424,7 @@ python scripts/generate_fixtures.py
   lag** (median weeks to a measurable safety-literature response, per capability, with
   unanswered-after-N-weeks). This is the core product.
 - **📈 Velocity** — papers per quarter per topic over time, an inflection table, a
-  **this-week momentum vs expected** table (Poisson z-scores), **🧪 statistical
+  **this-week volume by topic** table, **🧪 statistical
   detectors** (CUSUM shifts, change-point quarters, capability→safety lead-lag
   correlation, forecast-range deviations), **and the strategic map** (recent volume ×
   growth: *emerging* / *hot* / *cooling* / *white-space*). Momentum (attention, not
@@ -594,7 +601,7 @@ python -m pytest tests/ -q
   (Methodology tab) estimates per-topic precision; several topics proved over-inclusive
   at the original global threshold — volumes inflated by borderline semantic matches —
   which is why per-topic thresholds, tag-confidence tiers, and high-confidence volumes
-  exist. Precision estimates use ~30 samples/topic, so single-week numbers carry ±0.1+
+  exist. Precision estimates use 50 samples/topic, so single-week numbers carry ±0.1+
   noise; watch the trend, not one reading.
 - **No synthetic data on the live tool, ever.** The dashboard only renders a real,
   published snapshot; if none is present it shows an honest "data not available yet"
@@ -671,3 +678,9 @@ with attribution. Fork it, deploy your own, retune the taxonomy/context, build o
 The **code** is MIT-licensed. The **data** it surfaces comes from third parties under
 their own terms — arXiv, Semantic Scholar, OpenReview, and the labs' blogs — so respect
 those sources' licenses and rate limits when you run your own copy.
+
+That split is spelled out in **[DATA-TERMS.md](DATA-TERMS.md)**, which lists exactly
+which third-party text the committed snapshots in `data/` contain and links each source's
+terms. The short version: MIT covers `signal_lag/`, `scripts/`, `tests/` and `config/`;
+it does **not** relicense the arXiv abstracts, Semantic Scholar TLDRs, or verbatim lab-blog
+summaries inside `data/`. Delete `data/` and regenerate it if you want an MIT-only tree.
