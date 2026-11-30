@@ -18,7 +18,7 @@ abstract: >-
   continuously updated tool; see the repository for the current state.
 type: software
 version: 1.0.0
-date-released: 2026-11-29
+date-released: 2026-11-30
 authors:
   - family-names: Schlangen
     given-names: Del
