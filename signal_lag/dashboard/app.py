@@ -1307,9 +1307,12 @@ def render_velocity_overall():
     det = alerts.statistical_detectors(snap)
     if det.get("n_topics"):
         with st.expander("🧪 Statistical detectors — change-points, CUSUM, lead-lag, forecasts"):
-            st.caption(f"Classical, explainable statistics over {det['n_quarters']} complete "
-                       f"quarters × {det['n_topics']} topics — these make the warning layer "
-                       "statistically defensible rather than descriptive.")
+            st.caption(f"Classical, explainable screening statistics over "
+                       f"{det['n_quarters']} complete quarters × {det['n_topics']} topics. "
+                       "The thresholds (CUSUM h=4, best-split t≥3, best-of-4-lag "
+                       "|r|≥0.5) are heuristics for *where to look*, picked by scanning "
+                       "for the strongest fit — they are not significance tests and carry "
+                       "no p-values or multiple-comparison correction.")
             if det.get("cusum"):
                 st.markdown("**Persistent shifts (CUSUM, k=0.5 · h=4):** small sustained "
                             "drifts a recent-vs-prior comparison misses.")
@@ -1557,7 +1560,7 @@ def render_foresight_section():
     st.info(
         "**These are AI-surfaced *candidate* risks for an analyst to pressure-test — "
         "not predictions.** Each is anchored on the latest research-trend signal (a "
-        "safety subfield decelerating or going critical — the tool's proprietary edge), "
+        "safety subfield decelerating or going critical — this tool's distinctive signal), "
         "crossed with broader societal forces to find the **seam between domains** that no "
         "single community is tracking — **then web-checked against current coverage** so a "
         "genuine seam is distinguished from something that just isn't in the index yet. "
@@ -2164,8 +2167,11 @@ def render_register_section():
 
 
 # =================================================================== Scenarios
-# ICD-203-style estimative-probability vocabulary (Step 4): a 1-5 likelihood maps to a
-# calibrated word so the output reads like an intelligence product, not a number soup.
+# ICD-203-STYLE estimative-probability wording (Step 4): a 1-5 likelihood maps to a word
+# so the output reads like an intelligence product rather than a number soup. This borrows
+# ICD-203's VOCABULARY ONLY. The underlying 1-5 is assigned by the model, has never been
+# scored against observed outcomes, and carries none of the probability bands ICD-203
+# attaches to these phrases -- so "roughly even chance" here is a label, not a ~50% claim.
 ESTIMATIVE = {1: "very unlikely", 2: "unlikely", 3: "roughly even chance",
               4: "likely", 5: "very likely"}
 
@@ -2902,7 +2908,7 @@ Environmental, Political, Legal/Regulatory, Security/Geopolitical, Demographic) 
 state — *you* keep it updated; examples in it are illustrative, never an exhaustive list).
 
 The synthesis is tuned to the tool's actual edge: it **anchors each risk on the tool's
-proprietary research-trend signal** (a safety subfield decelerating or going critical —
+own research-trend signal** (a safety subfield decelerating or going critical —
 something no outside commentator has), then **crosses it with the societal context** to
 find a **cross-silo seam** where two expert communities each see only half the problem
 (named per risk). It **rewards framing inversions** of trends everyone treats as simply

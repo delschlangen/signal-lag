@@ -16,7 +16,7 @@ import sys
 
 from .analysis.runner import run_analysis
 from .config import load_all
-from .ingest.pipeline import enrich_citations, ingest
+from .ingest.pipeline import enrich_citations, enrich_semantic_scholar, ingest
 
 
 def _setup_logging(verbose: bool) -> None:
@@ -35,9 +35,20 @@ def cmd_ingest(args) -> int:
 
 
 def cmd_enrich(args) -> int:
+    """Backfill enrichment for already-cached papers.
+
+    This used to call only ``enrich_citations`` (OpenAlex), which returns 0 immediately
+    when ``ingestion.openalex_enabled`` is false -- so the backfill workflow documented in
+    the README was a guaranteed no-op that printed "Enriched 0 papers via OpenAlex" and
+    left the corpus permanently unenriched. Semantic Scholar is the source that actually
+    supplies these fields, so it runs first; the OpenAlex pass is retained for a re-enabled
+    config and is a cheap no-op otherwise.
+    """
     settings, _ = load_all()
-    n = enrich_citations(settings)
-    print(f"Enriched {n} papers via OpenAlex.")
+    n_s2 = enrich_semantic_scholar(settings)
+    n_oa = enrich_citations(settings)
+    print(f"Enriched {n_s2} papers via Semantic Scholar"
+          + (f" and {n_oa} via OpenAlex." if n_oa else " (OpenAlex pass disabled)."))
     return 0
 
 

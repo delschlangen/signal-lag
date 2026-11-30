@@ -1,4 +1,5 @@
 # Local cache + generated artifacts
+data/snapshot_fixtures.json
 data/*.sqlite
 data/*.sqlite-*
 data/*.npz

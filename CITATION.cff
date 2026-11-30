@@ -7,9 +7,10 @@ abstract: >-
   the capability-vs-safety divergence: for paired topics (e.g. agentic capability vs
   agentic monitoring) it measures whether capability work is accelerating while the
   paired safety work stays flat. On top of that signal, a Claude analysis layer
-  synthesizes scored, web-verified risk hypotheses, re-classifies them by the misuse
-  they could enable, develops scenarios, and benchmarks them against real-world
-  incidents. It runs as a live Streamlit dashboard on real arXiv, Semantic Scholar,
+  synthesizes scored risk hypotheses, checks each against current web coverage for prior
+  discussion and disputed claims (a novelty check, not a validity check), re-classifies
+  them by the misuse they could enable, develops scenarios, and benchmarks them against
+  real-world incidents. It runs as a live Streamlit dashboard on real arXiv, Semantic Scholar,
   OpenReview, and lab-blog data, auto-refreshed weekly by a GitHub Action. Output is
   machine-generated candidate hypotheses for an analyst to pressure-test, derived from
   publication-metadata proxies — not measurements of real-world capability or harm, and
@@ -17,15 +18,15 @@ abstract: >-
   continuously updated tool; see the repository for the current state.
 type: software
 version: 1.0.0
-date-released: 2026-11-28
+date-released: 2026-11-29
 authors:
   - family-names: Schlangen
     given-names: Del
     orcid: "https://orcid.org/0009-0005-5116-9564"
 url: "https://signal-lag-aw6rmrmp65nit9m9f8wmcq.streamlit.app"
 repository-code: "https://github.com/delschlangen/signal-lag"
+repository-artifact: "https://github.com/delschlangen/signal-lag/releases"
 license: MIT
-license-url: "https://github.com/delschlangen/signal-lag/blob/main/LICENSE"
 keywords:
   - AI safety
   - AI alignment

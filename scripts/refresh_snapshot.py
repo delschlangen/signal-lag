@@ -122,6 +122,24 @@ def main(argv=None) -> int:
 
     mode = "fixtures" if args.use_fixtures else "live"
     snapshot = build_snapshot(settings, taxonomy, mode=mode)
+
+    # A fixtures run must NOT touch the published data. It used to write straight over
+    # data/snapshot.json with mode="fixtures", which the dashboard then refuses outright
+    # (it only ever renders mode="live"), and it appended synthetic rows to every history
+    # file. In a checkout that is someone's only copy -- a release tarball, say -- running
+    # the documented offline command therefore destroyed the one dataset that made the
+    # dashboard work. Fixtures now go to their own file and append to no history.
+    if args.use_fixtures:
+        fixtures_out = out.with_name("snapshot_fixtures.json")
+        save_snapshot(snapshot, fixtures_out)
+        m = snapshot["meta"]
+        log.info("Wrote FIXTURE snapshot %s: %d papers, backend=%s", fixtures_out,
+                 m["n_papers"], m["backend"])
+        log.info("Left %s and all history files untouched. The dashboard renders only "
+                 "mode=\"live\" snapshots, so this file is for pipeline testing, not the "
+                 "dashboard.", out)
+        return 0
+
     save_snapshot(snapshot, out)
     # After save_snapshot, snapshot_prev.json is the prior week — diff against it.
     append_history(snapshot, history_path, load_snapshot(out.with_name("snapshot_prev.json")))

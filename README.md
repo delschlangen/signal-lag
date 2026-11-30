@@ -278,10 +278,17 @@ How it works:
    corroboration only).
 
 The synthesis is tuned to the tool's real strength:
-- **Research-trend anchor (the proprietary edge).** Each risk leads with a signal only this
-  tool has — a safety subfield whose velocity is *decelerating* or whose *critical share is
-  rising* — then crosses it with the societal context. The research signal makes it novel;
-  the societal cross makes it a real-world risk.
+- **Research-trend anchor (this tool's distinctive signal).** Each risk leads with a signal
+  this tool computes and most commentary does not — a safety subfield whose velocity is
+  *decelerating* or whose *critical share is rising* — then crosses it with the societal
+  context. The inputs are public arXiv metadata, so the signal is reproducible rather than
+  proprietary; what is distinctive is that it is computed and tracked at all. The research
+  anchor is what makes a risk *specific*; the societal cross is what makes it a real-world
+  risk. Note that novelty is **measured, and usually not found**: the tool web-checks each
+  candidate against existing coverage, and on the current register every entry comes back
+  `already_widely_discussed` or `partially_anticipated`, none fully novel. That check is the
+  honest part of the output — read the register as a prioritized, evidence-linked view of
+  risks the field is already circling, not as a source of unknown ones.
 - **Cross-silo seams.** It prioritizes risks where two distinct expert communities each
   track one half and nobody connects them, and names which community sees which half.
 - **Framing inversions.** It rewards risks that invert a trend everyone treats as simply
@@ -520,7 +527,10 @@ snapshot locally:
 
 ```bash
 python scripts/refresh_snapshot.py            # real data (needs network)
-python scripts/refresh_snapshot.py --use-fixtures   # offline fixture snapshot (local dev only)
+python scripts/refresh_snapshot.py --use-fixtures   # offline fixture snapshot (pipeline testing)
+# Writes data/snapshot_fixtures.json and touches nothing else: it will NOT overwrite a
+# published data/snapshot.json or append to any history file. The dashboard renders only
+# real (mode="live") snapshots, so fixtures exercise the pipeline, never the site.
 ```
 
 ---
@@ -620,6 +630,12 @@ python -m pytest tests/ -q
   and usually returns nothing, so TLDR/influential-citation/venue fields stay empty
   until you add a free key as the repo secret `SEMANTIC_SCHOLAR_API_KEY` (the refresh
   workflow already passes it through). Everything else works without it.
+- **Absolute counts are capped, so rates are sample rates.** Ingestion takes at most
+  `max_per_period` papers per arXiv category per quarter (150), newest-first within the
+  quarter. Every figure printed as "papers/qtr" is therefore a rate *within that
+  stratified sample*, not arXiv's true output, and a topic sitting at the cap can look
+  flat while real volume grows. Comparisons between topics and the direction of change
+  over time are the meaningful readings; the absolute numbers are not.
 - **Velocity is a temporally-stratified sample**, and the **current incomplete quarter
   is dropped** from trend math so a mid-quarter refresh doesn't read as a slowdown —
   i.e. divergence/inflections reflect the last *complete* quarter.
@@ -640,8 +656,14 @@ If you use signal-lag — the tool, the method, or a figure from it — please c
 Machine-readable metadata lives in [`CITATION.cff`](CITATION.cff), which GitHub renders
 as a **"Cite this repository"** button in the sidebar.
 
-<!-- DOI-BADGE-PLACEHOLDER: replaced with the Zenodo concept-DOI badge once the first
-     release is archived. The concept DOI always resolves to the latest version. -->
+Tagged releases are archived on **Zenodo**, which mints two DOIs: a **concept DOI** that
+always resolves to the newest version, and a **version DOI** for each individual release.
+Cite the **version DOI** of the release you actually ran — it pins the exact code and the
+exact committed snapshot. Use the concept DOI when you mean the project in general.
+
+<!-- DOI-BADGE-PLACEHOLDER: replaced with the Zenodo concept-DOI badge, and the BibTeX
+     below given its `doi` and `publisher = {Zenodo}` fields, once the first release is
+     archived. Zenodo cannot mint a DOI until the release exists. -->
 
 ```bibtex
 @software{schlangen_signal_lag,
@@ -655,8 +677,10 @@ as a **"Cite this repository"** button in the sidebar.
 
 **What a citation covers.** The archive is for the **software and the method** — not for
 the data as a current dataset. signal-lag refreshes weekly, so any archived release is a
-**frozen snapshot**: its `data/` directory reflects the corpus as of the release date and
-is out of date the following Monday. Cite the archive to pin the method and the code you
+**frozen snapshot**: its `data/` directory holds the most recent weekly refresh committed
+before the tag — see `meta.refreshed_at` and `meta.date_end` in `data/snapshot.json` for the
+real anchor, which is typically a few days behind the release date — and it is out of date
+the following Monday. Cite the archive to pin the method and the code you
 actually ran; link the
 [live dashboard](https://signal-lag-aw6rmrmp65nit9m9f8wmcq.streamlit.app) for current
 numbers.
