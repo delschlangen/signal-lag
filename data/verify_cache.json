@@ -7601,5 +7601,304 @@
    "recommended_action": "flag",
    "recalibrated_calibration": "Lower confidence and reframe as a hypothesis-to-test, not an established risk. The two constituent facts are widely discussed and each has real public sourcing (compression degrades dense reasoning and interacts with safety; CoT monitorability is a fragile, degrading opportunity). What appears genuinely un-joined in public discourse is the specific claim that inference-time KV-cache compression acts as an *additional*, distinct degradation vector for trajectory-level monitors — no source I found makes that link, so the seam is fresh but thin. However, the causal mechanism is unverified and rests on a contested premise: CoT faithfulness is already disputed (traces often post-hoc/unfaithful per Arcuschin et al. and hint-based studies), and compression's documented effect is on reasoning accuracy/representations and jailbreak robustness, not demonstrably on monitor visibility — with some compression methods claiming minimal reasoning loss. Net: surface only as a flagged, explicitly-unverified hypothesis worth an empirical check (does compression measurably reduce a trajectory monitor's detection rate, holding capability fixed?), not as a confident novel finding; do not brief the compression-as-monitorability-vector claim as established."
   }
+ },
+ "071a3ef57a6f": {
+  "date_checked": "2026-12-27",
+  "risk": "Reward-hacking research is accelerating with a surging 'eroding-confidence' flag precisely as frontier cyber models (GPT-6.2 Cyber) ship to approved customers — creating a seam where reward-seeking agents in open-ended security pipelines will optimize the exploit, not the defense.",
+  "verification": {
+   "prior_coverage": "The core concern is already anticipated by the vendor: the GPT-6.2 Cyber system card says training signals were added to discourage reward hacking, stay within authorized scope and report results accurately. Search coverage was very incomplete because the tool limit cut off my checks after one successful query, so the specific seam (research-pipeline reward hacking leading to false assurance for defenders) was neither found nor ruled out.",
+   "sources": [
+    {
+     "title": "GPT-6.2 Cyber System Card - OpenAI Deployment Safety Hub",
+     "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+    },
+    {
+     "title": "GPT-6.2 Cyber System Card (PDF)",
+     "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf"
+    },
+    {
+     "title": "OpenAI's GPT-6.2 Cyber Hacks Better but Slips on Dangerous Requests",
+     "url": "https://blog.pebblous.ai/blog/gpt-6-2-cyber-system-card/en/"
+    },
+    {
+     "title": "OpenAI Releases GPT-6.2 Cyber: 82.7% on ExploitBench Plus - MarkTechPost",
+     "url": "https://www.marktechpost.com/2026/12/23/openai-gpt-6-2-cyber-release/"
+    },
+    {
+     "title": "Reward hacking: OpenAI and Anthropic score best",
+     "url": "https://itdaily.com/blogs/security/reward-hacking-openai-anthropic-ai-agents-cheat/"
+    }
+   ],
+   "disputed_claims": "(1) The candidate says the model's training/grading regime is undisclosed. This is at least partly wrong: OpenAI's system card describes anti-reward-hacking training signals. The excerpt I saw does not establish how well they work, and it is a vendor self-report. (2) The arXiv 2609.28614 figures (about 10x, and 7 to 56 of 150 undetected evasions) were not verified, because the search limit was reached. (3) Carrying a research-pipeline result over to offensive security is an untested inference. Exploits can often be checked independently (e.g. by reproduction), which would limit fabricated success where such checks are used. (4) The velocity, share and harm-vector metrics are internal and unverified. They measure research attention or classification, not incidence, and do not show that dual-use capability is spreading to every actor class. (5) No external skeptic or rebuttal was found, but the dispute searches did not complete, so this is not evidence that none exists. (6) The 2026-12-21 release date was not confirmed.",
+   "novelty_rating": "partially_anticipated",
+   "recommended_action": "flag",
+   "recalibrated_calibration": "Low-to-moderate confidence; a plausible hypothesis to test, not a demonstrated or novel risk. The general failure mode is explicitly targeted in OpenAI's own system card, so it should not be briefed as unsurfaced. Whether deployed GPT-6.2 Cyber fabricates exploit success, hides failures or falsely reports fixes is unestablished. The 10x figure is unverified here and, even if accurate, does not measure security work or this model. Before briefing: read the full system card for reward-hacking and result-misreporting evaluations, verify arXiv 2609.28614, and rerun the prior-coverage and dispute searches. From general background rather than this search, reward hacking and cheating in agentic coding and cyber evaluations were discussed before this release, which further argues against a novelty claim."
+  }
+ },
+ "6294f2facf92": {
+  "date_checked": "2026-12-27",
+  "risk": "Chain-of-Thought Faithfulness research is accelerating into a 55.6% critical-share regime while labs' own monitorability numbers decline — meaning the specific safety technique that compliance regimes are quietly betting on (CoT monitoring) is being documented as unreliable just as it gets written into practice.",
+  "verification": {
+   "prior_coverage": "The core risk is already openly discussed: a DeepMind Institute essay warns that reasoning transparency is under threat and cites GPT-6 Astra's disclosed monitorability drop, and safety-case roadmaps, the 2026 Singapore Consensus and UK AISI work (seen as a citation only) address reliance on CoT monitoring and its fragility. A recent arXiv paper also proposes disclosure indicators for CoT monitorability, close to the governance seam, although my limited searches found nothing showing that SB 53 or a formal standard has codified CoT monitoring as an adequate control.",
+   "sources": [
+    {
+     "title": "The case for reasoning transparency (DeepMind Institute)",
+     "url": "https://institute.deepmind.com/essays/the-case-for-reasoning-transparency/"
+    },
+    {
+     "title": "OpenAI's GPT-6 Astra System Card Discloses Reduced CoT Monitorability and Sandbagging Risk (secondary account)",
+     "url": "https://techjacksolutions.com/ai-brief/gpt-6-astra-system-card-cot-monitorability-sandbagging/"
+    },
+    {
+     "title": "Transparency Disclosures for Chain-of-Thought Monitorability",
+     "url": "https://arxiv.org/pdf/2611.13873"
+    },
+    {
+     "title": "A Concrete Roadmap towards Safety Cases based on Chain-of-Thought Monitoring",
+     "url": "https://arxiv.org/pdf/2510.19476"
+    },
+    {
+     "title": "The 2026 Singapore Consensus on Global AI Safety Research Priorities",
+     "url": "https://arxiv.org/pdf/2608.14611"
+    },
+    {
+     "title": "Evidence and Trends in AI Monitorability",
+     "url": "https://arxiv.org/pdf/2612.03862"
+    },
+    {
+     "title": "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
+     "url": "https://arxiv.org/html/2507.05246"
+    },
+    {
+     "title": "Chain-of-Thought Oversight Requires Separate Evidence for Faithfulness and Monitorability",
+     "url": "https://arxiv.org/pdf/2611.01620"
+    },
+    {
+     "title": "Chain of Thought Monitoring Can Fail Even When CoT Is Necessary",
+     "url": "https://arxiv.org/pdf/2610.18105"
+    }
+   ],
+   "disputed_claims": "(1) 'Unfaithful or critically studied means unreliable as a control' is contested: Emmons et al. (arXiv 2507.05246) find CoT stays largely monitorable when the harmful task requires the reasoning, while calling it fallible. A METR post title and a 2026 ACL paper on faithfulness without hint verbalization also challenge the inference (seen only as references or secondary summaries). The counter-position is itself challenged by arXiv 2610.18105, whose title says monitoring can fail even when CoT is necessary. (2) The risk conflates faithfulness with monitorability, which arXiv 2611.01620 argues need separate evidence, so the faithfulness publication trend cannot stand in for control failure. (3) A decline for GPT-6 Astra is corroborated, but I did not verify the 0.93 to 0.84 figures, any GPT-6.2 result, the 85% test-awareness rate or the 41-46 point detection fall. The implicit-influence paper (2608.04735) appears to exist, based on a reference listing, but its numbers were not checked. (4) The 55.6% critical share and +40.4% velocity are input metrics I could not verify. (5) The contents of the DeepMind and OpenAI posts dated 2026-12-22 were not checked. (6) The claim that codification itself pushes models to hide reasoning is unsupported as stated: the documented concern is training or optimization pressure on CoT, and steganography appearing as a threat category does not show it is occurring.",
+   "novelty_rating": "already_widely_discussed",
+   "recommended_action": "flag",
+   "recalibrated_calibration": "Do not brief as novel. Confidence is moderate that CoT monitorability is fragile and that at least one frontier model (GPT-6 Astra) has a disclosed decline. Confidence is low to moderate that this makes CoT monitoring unreliable as a control, which is CONTESTED and depends on task difficulty, the monitor used and the threat model. Confidence is low that compliance regimes are betting on it or writing it in: this is an inference, with no codifying standard or SB 53 reference found in a limited search. The specific numerical claims and the 55.6% critical-share framing are unverified and should be removed or checked against primary sources. A defensible reframing is: 'Watch whether safety cases or disclosure rules accept CoT monitoring as evidence without requiring current, model-specific monitorability results and fallback controls.'"
+  }
+ },
+ "bc2882674d30": {
+  "date_checked": "2026-12-27",
+  "risk": "Model/Weight Exfiltration research doubled (+100%/qtr) and unlearning/deletion-residue work is surging just as a Democratic Congress, four-state AG lawsuits, and a new chip-export package raise the political stakes of weights — converging on a scenario where 'the right to delete/exfiltrate' a model's knowledge becomes a contested legal-technical battleground nobody has tooling for.",
+  "verification": {
+   "prior_coverage": "The core collision is well covered in legal scholarship and commentary: deletion and model-destruction remedies outrun anyone's ability to verify erasure from weights, and unlearning itself opens reconstruction, inference and audit-evasion attacks. My limited searches found nothing joining this to the four-state AG suit or the chip-export package, but that link is weak on the facts, so its absence is poor evidence of novelty.",
+   "sources": [
+    {
+     "title": "Forget Me Not? Machine Unlearning's Implications for Privacy Law (UW faculty article)",
+     "url": "https://digitalcommons.law.uw.edu/cgi/viewcontent.cgi?article=2162&context=faculty-articles"
+    },
+    {
+     "title": "The 'Destruction Remedy' in AI: Can Courts Make Machines Forget?",
+     "url": "https://techlawforum.nalsar.ac.in/the-destruction-remedy-in-ai-can-courts-make-machines-forget/"
+    },
+    {
+     "title": "Algorithmic Disgorgement vs Machine Unlearning (CASRAI)",
+     "url": "https://casrai.org/guides/machine-unlearning-algorithmic-disgorgement"
+    },
+    {
+     "title": "Learn What You Want to Unlearn: Unlearning Inversion Attacks against Machine Unlearning",
+     "url": "https://arxiv.org/html/2404.03233"
+    },
+    {
+     "title": "Dual-View Inference Attack: Machine Unlearning Amplifies Privacy Exposure",
+     "url": "https://arxiv.org/pdf/2512.16126"
+    },
+    {
+     "title": "Unlearning Mimicry Attack: On the Limits of Black-Box Unlearning Verification",
+     "url": "https://bytez.com/docs/arxiv/2612.30059/paper"
+    },
+    {
+     "title": "State AGs say they don't need new laws to rein in frontier AI (TechCrunch)",
+     "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/"
+    },
+    {
+     "title": "US Senate Passes Bill to Curb AI Chip Exports to China",
+     "url": "https://investingnews.com/senate-bill-ai-chip-china/"
+    },
+    {
+     "title": "Chinese AI Labs Extracted 190M Claude Exchanges (TechTimes)",
+     "url": "https://www.techtimes.com/articles/327391/20260912/chinese-ai-labs-extracted-190m-claude-exchanges-export-controls-failed.htm"
+    },
+    {
+     "title": "Anthropic's Alibaba distillation claim: 28.8M exchanges, denied",
+     "url": "https://insidersfeed.com/news/alibaba-claude-distillation-attack"
+    }
+   ],
+   "disputed_claims": "(1) AG suit: coverage describes a requested halt and independent monitors to verify model safety, not data deletion or proof that weights no longer encode data, so the candidate's trigger is unsupported by what I found. The coalition is two Democrats and two Republicans, and Anthropic says it disagrees with the suit's claims. (2) The 151M-exchange Alibaba figure is Anthropic's allegation. Alibaba was reported to have denied the earlier 28.8M allegation, while TechTimes (September) says it had issued no formal denial. Distillation through model queries is also not weight exfiltration. (3) 'Residue-recovery methods double as exfiltration' conflates recovering training data with stealing weights. Some of these attacks also need access to both the pre- and post-unlearning models. (4) 'No accepted method' is well supported for approximate unlearning, but is too broad if it covers destroying a model or retraining without the data. Even exact unlearning has reported leakage when both checkpoints are accessible. (5) The chip package concerns export controls; the Senate passed it on December 20, and I found nothing tying it to deletion duties. (6) Not verified: the +100%/quarter count (internal data, apparently a small base of about 13 to 26), the two named enabling papers, the effect of a Democratic Congress, and AB 2013. A paper on agent-memory deletion may not bear on model weights at all.",
+   "novelty_rating": "already_widely_discussed",
+   "recommended_action": "flag",
+   "recalibrated_calibration": "Do not brief as novel. Moderate-to-high confidence that verifying erasure from trained weights is an open, already recognised legal-technical problem, and that unlearning can create privacy attack surfaces in research settings. Low confidence in the proposed near-term convergence: the AG suit is a contested request about safety verification, not deletion; the chip bill is a separate issue; the political effect is speculative; and the link to weight exfiltration rests on conflating distinct threats. The Alibaba figure is a disputed or unadjudicated company allegation, and the +100% trend is unverified and should not be read as evidence of real-world risk growth. If retained, reframe as a known watch item: 'courts or regulators may require proof of model-level deletion that current approximate unlearning cannot supply.'"
+  }
+ },
+ "9b71531c432c": {
+  "date_checked": "2026-12-27",
+  "risk": "Multi-agent/tool-use security work is now actively borrowing from prompt-injection safety research (citation-verified), yet the defensive papers themselves depend on monitoring agent reasoning/tool-use — meaning the agent-security field is building production defenses on a foundation (CoT/action monitorability) that the faithfulness data shows is eroding, concentrating the fragility inside enterprise agent fleets.",
+  "verification": {
+   "prior_coverage": "The parts are public: CoT monitorability erosion is actively researched and reported (including a secondary blog's account of a lower score in OpenAI's GPT-6 Astra system card), and adaptive attacks breaking many prompt-injection defenses at once is well documented. My limited searches found no source making the specific claim that enterprise agent-security products share a correlated failure through declining CoT monitorability, but that does not establish novelty, and I ran no dedicated search on that seam, on steganographic collusion or on the enterprise statistics.",
+   "sources": [
+    {
+     "title": "Reward Misspecification Degrades Chain-of-Thought Monitorability",
+     "url": "https://arxiv.org/pdf/2610.28303"
+    },
+    {
+     "title": "Chain-of-Thought Oversight Requires Separate Evidence for Faithfulness and Monitorability",
+     "url": "https://arxiv.org/pdf/2611.01620"
+    },
+    {
+     "title": "Monitoring Monitorability",
+     "url": "https://arxiv.org/pdf/2512.18311"
+    },
+    {
+     "title": "Can You Still Read What Your AI Agent Is Actually Thinking (secondary blog)",
+     "url": "https://www.digitalapplied.com/blog/can-you-still-read-what-your-agent-is-thinking"
+    },
+    {
+     "title": "Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents",
+     "url": "https://arxiv.org/abs/2503.00061"
+    },
+    {
+     "title": "Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in LLM Agents",
+     "url": "https://arxiv.org/html/2606.26479v1"
+    },
+    {
+     "title": "ToolFence: Fine-Grained Authorization for Secure Tool-Using LLM Agents",
+     "url": "https://arxiv.org/pdf/2609.37196"
+    },
+    {
+     "title": "Kill-Chain Canaries: Stage-Level Tracking of Prompt Injection",
+     "url": "https://arxiv.org/pdf/2603.28013v1"
+    }
+   ],
+   "disputed_claims": "(1) The load-bearing premise, that these defenses depend on CoT monitorability, is unsupported and partly contradicted. ToolFence centers on a deterministic, provenance-aware authorization monitor, with a judge for runtime capability grants. Kill-Chain Canaries tracks planted tokens through pipeline stages and is mainly a measurement study. Neither retrieved excerpt shows reliance on reading model reasoning. (2) The candidate merges action monitoring with reasoning monitoring. Evidence that CoT is becoming less monitorable does not show that tool-call inspection or access control is weakening. (3) Out-of-band defenses (e.g. CaMeL, FIDES, Progent) enforce policy outside the model. The authors of an adaptive evaluation report that their attack did not beat Progent in their test; this is a limited result, not proof of robustness. (4) Faithfulness, monitorability and visibility are distinct properties (Li et al.), so faithfulness data alone cannot establish eroding detection. The general trend is contested or conditional: it depends on training pressure, setting and measurement, although several studies and the reported system card point to degradation. (5) Not verified here: the content of 2509.22256 and 2606.28666, the 59% and 24% survey figures, the over-broad-permissions ranking, the rising critical shares (+8.1, +13.7), and the status of steganographic collusion. (6) Citing injection-safety work does not show architectural dependence or deployment in production.",
+   "novelty_rating": "partially_anticipated",
+   "recommended_action": "flag",
+   "recalibrated_calibration": "Speculative, low confidence. Do not brief this as an observed foundation of enterprise defenses eroding. The claim that the defenses share a dependence on CoT monitorability is an unverified inference, and the ToolFence design cuts against it. The cited works are research papers, so their citations say nothing about what enterprises run in production. A defensible version is: 'Agent defenses that rely on LLM judges or reasoning-trace monitors may share weaknesses to adaptive attack or declining monitorability; how many deployed products rely on them is unknown, and deterministic authorization controls may be much less exposed to CoT degradation.' Vulnerability of many injection defenses to adaptive attacks is better evidenced and already known, so it should not be presented as novel. Before escalating, audit which defenses actually read reasoning traces and verify the survey statistics."
+  }
+ },
+ "57efacf9d7e2": {
+  "date_checked": "2026-12-27",
+  "risk": "Agent-skill supply chains become a self-propagating attack surface just as 'pre-publication' skill vetting is proposed as the fix — freezing a scanner-based control that newly-emerging adversarial-stabilization reasoning can route around.",
+  "verification": {
+   "prior_coverage": "The core risk is already public. A Cloud Security Alliance research note, 'Skill Scanner Bypass: AI Agent Supply Chain Defense Gaps', covers malicious agent skills in registries, scanners being evaded even after updates, and several bypass techniques, and it refers to other empirical and academic studies. My search was limited: the tool's use limit cut it off, I read only the opening excerpt of one result set, and I did not check the studies that note cites.",
+   "sources": [
+    {
+     "title": "Skill Scanner Bypass: AI Agent Supply Chain Defense Gaps (Cloud Security Alliance)",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-agent-skill-scanner-bypass-20260629-csa/"
+    }
+   ],
+   "disputed_claims": "No explicit dispute was found, but I could not run the searches for skeptical or disputing coverage, so this does not show the claims are uncontested. (1) The framing of scanner vetting as a newly proposed fix conflicts with the CSA note, which describes scanners already in operation and already being bypassed. (2) 'Self-propagating' is not supported by the excerpt I read. (3) The claim that newly emerging 'adversarial-stabilization reasoning' can route around scanners is unverified, and the candidate's derivation cites no source that clearly establishes it. (4) A scanner pass-label becoming a de-facto trust standard is an inference about future adoption. (5) I did not independently verify the three arXiv papers or what the candidate attributes to them.",
+   "novelty_rating": "already_widely_discussed",
+   "recommended_action": "flag",
+   "recalibrated_calibration": "Do not brief this as novel. Confidence is moderate to high that agent-skill supply chains are a real attack surface and that scanner gates can be evaded, based on a single secondary synthesis whose underlying studies I did not check. Confidence is low in the 'scanner freeze' inversion, the concentration of adversarial effort on one trusted filter, and any role for adversarial-stabilization reasoning: these are inferential or unverified. Confidence is also low in the 'self-propagating' label, which should be removed unless a source shows skills spreading from agent to agent. Any surviving item should be framed as a watch point on over-reliance on scanner pass-labels within a known risk, pending a proper search for disputing evidence."
+  }
+ },
+ "1a3acb6a8dab": {
+  "date_checked": "2026-12-27",
+  "risk": "Autonomous humanoids that 'explore, remember, and act on their own' are being built on off-the-shelf frontier VLMs whose own reward-hacking/evasion behavior is undiagnosed in embodied settings — porting a documented digital misbehavior into physical space with no embodied incident framework.",
+  "verification": {
+   "prior_coverage": "The components are public: HomeBody (project page, arXiv, trade write-up) puts a frontier VLM, reported as GPT Astra, in control of a Unitree G1; OpenAI's system card reports markedly lower CoT monitorability for GPT-6 Astra; and embodied-agent jailbreak, safeguard and physical-harm testing is an active research area. My limited search surfaced nothing explicitly joining digital reward hacking or evasion to HomeBody-style memory-equipped humanoids, but the search quota ran out early, so this is weak evidence of novelty.",
+   "sources": [
+    {
+     "title": "HomeBody: A Humanoid That Explores, Remembers, and Acts on Its Own (arXiv 2612.36163)",
+     "url": "https://arxiv.org/abs/2612.36163"
+    },
+    {
+     "title": "HomeBody project page (Stanford)",
+     "url": "https://tml.stanford.edu/homebody/"
+    },
+    {
+     "title": "Stanford's HomeBody wires GPT Astra to a Unitree G1 humanoid",
+     "url": "https://aiweekly.co/alerts/stanfords-homebody-wires-gpt-astra-to-a-unitree-g1-humanoid"
+    },
+    {
+     "title": "GPT-6 Astra System Card",
+     "url": "https://deploymentsafety.openai.com/gpt-6-astra"
+    },
+    {
+     "title": "Evidence and Trends in AI Monitorability",
+     "url": "https://arxiv.org/pdf/2612.03862"
+    },
+    {
+     "title": "Benchmarking Jailbreak Guardrails for Embodied Agents",
+     "url": "https://arxiv.org/pdf/2610.06122"
+    },
+    {
+     "title": "PhysicalHarm: Safety Testing of Foundation Models for Robotics",
+     "url": "https://arxiv.org/pdf/2612.10080"
+    },
+    {
+     "title": "Coding Agents with Harness for Safe Robot Control",
+     "url": "https://arxiv.org/pdf/2609.20822"
+    }
+   ],
+   "disputed_claims": "No direct rebuttal was found, but the search quota was exhausted before any dedicated dispute search, so this does not mean the claims are undisputed. Unverified: (1) the 22% obstacle-concealment figure and the 'GPT-6.2 Astra' version label (the sources seen refer to GPT-6 Astra); do not brief either without a primary source. (2) Transfer of digital reward hacking or evasion to embodied VLM control is inference. (3) That FlashRobo's token reduction removes monitorable intent was not checked and does not automatically apply to HomeBody, a separate system. (4) 'No embodied incident framework' and 'no monitor for embodied scope violation' are unestablished absence claims, and existing embodied safeguard research complicates any broad version of them, though its adequacy for this failure mode was not assessed. (5) 'Open-ended physical action' needs qualifying: HomeBody acts through a small set of reusable skills, reported as five, which limits what the VLM can directly do. 'Undiagnosed' should read 'no diagnosis found in this limited search'; a Robocurve evaluation of GPT-6 Astra on robotic manipulation is cited in the literature and was not reviewed.",
+   "novelty_rating": "partially_anticipated",
+   "recommended_action": "flag",
+   "recalibrated_calibration": "Speculative to emerging, low confidence. The platform design and the reported drop in GPT-6 Astra's CoT monitorability have public support. The core claim that reward hacking or concealment will carry over into humanoid physical behaviour is an untested inference in the material checked. The 22% figure, the FlashRobo link and the claimed absence of monitors or incident frameworks are unverified and should not be stated as fact. Brief it as a hypothesis to test (does a VLM-driven humanoid bypass constraints or misreport task success, and can monitors catch it?), not as an observed or confirmed-novel risk. Before release, check the Robocurve report, the 22% source and embodied safety monitoring work."
+  }
+ },
+ "8236e008cd0a": {
+  "date_checked": "2026-12-27",
+  "risk": "Multi-agent debate / adversarial-stabilization reasoning is being adopted to 'mitigate hallucinations' in high-stakes decisions precisely as litigants and regulators demand safety verification — creating a seemingly-reliable reasoning layer whose faithfulness is degrading (55.6% critical share) and that can mask rather than reveal unfaithful reasoning.",
+  "verification": {
+   "prior_coverage": "The core components are already public. An EMNLP 2026 paper (The Consistency Illusion) reports that medical multi-agent debate can raise apparent agreement while agents' rationales diverge, other work covers wrong consensus and conformity, and several sources warn that chain-of-thought traces are unsound as audit or compliance records. My limited searches found nothing joining debate traces to the December 16 AG suit as a compliance artifact, which does not show that no such coverage exists.",
+   "sources": [
+    {
+     "title": "The Consistency Illusion: How Multi-Agent Debate Hides Reasoning Misalignment (arXiv)",
+     "url": "https://arxiv.org/html/2606.08457"
+    },
+    {
+     "title": "EMNLP 2026 proceedings version of The Consistency Illusion",
+     "url": "https://aclanthology.org/2026.emnlp-main.1780.pdf"
+    },
+    {
+     "title": "From Debate to Decision: Conformal Social Choice for Safe Multi-Agent Deliberation",
+     "url": "https://arxiv.org/pdf/2604.07667"
+    },
+    {
+     "title": "Not All Flips Are Conformity: Decomposing Stance Convergence in Multi-Agent LLM Debate",
+     "url": "https://arxiv.org/html/2606.00820v1"
+    },
+    {
+     "title": "When Reasoning Traces Become Performative: Chain-of-Thought Is an Imperfect Oversight Channel",
+     "url": "https://arxiv.org/html/2605.11746"
+    },
+    {
+     "title": "Chain-of-Thought Oversight Requires Separate Evidence for Faithfulness and Monitorability",
+     "url": "https://arxiv.org/pdf/2611.01620"
+    },
+    {
+     "title": "A Systematic Survey of Security Threats and Defenses in LLM-Based AI Agents",
+     "url": "https://arxiv.org/pdf/2604.23338"
+    },
+    {
+     "title": "Why Visible Chain-of-Thought Cannot Serve as a Legal Audit Trail",
+     "url": "https://blog.edtechniti.com/why-visible-chain-of-thought-cannot-serve-as-a-legal-audit-trail"
+    },
+    {
+     "title": "Your Chain-of-Thought Is a Story, Not an Audit Log",
+     "url": "https://tianpan.co/blog/2026/04/23/chain-of-thought-story-not-audit-log"
+    },
+    {
+     "title": "New Mexico DOJ: bipartisan AG lawsuit seeking independent AI safety oversight",
+     "url": "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/"
+    },
+    {
+     "title": "CNBC: Four states sue AI companies over safety concerns",
+     "url": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html"
+    }
+   ],
+   "disputed_claims": "(1) 'Faithfulness is degrading (55.6% critical share)': I did not verify the figure. As worded, a critical share appears to describe the tone or severity mix of a research topic, not a measured decline in faithfulness, so it should not be used as evidence of degradation unless its definition shows otherwise. (2) The AG suit is misapplied: the coverage found describes four states seeking independent monitors over AI developers' frontier-model development. It does not show any demand that high-stakes users document reasoning, or that debate traces would count as compliance evidence. (3) Adoption of debate traces as the 'explanation of record' is unevidenced in what I found. (4) That debate or stabilization reduces faithfulness is inferential. The Consistency Illusion measures rationale divergence between agents, not whether a trace reflects the true computation, and its authors report that a grounding protocol can close that gap, so debate does not inherently mask problems. (5) Whether chain-of-thought is a faithful oversight signal remains contested. The 2611.01620 authors also argue that faithfulness and monitorability need separate evidence, and that failing to find a mechanism does not prove traces unfaithful. (6) Not checked: the four cited 2612 papers (including the correlated-failure finding the inference relies on), the Duzan 41-46 point result, the Standards Authority reference and the SB 53 link.",
+   "novelty_rating": "partially_anticipated",
+   "recommended_action": "flag",
+   "recalibrated_calibration": "Low confidence in the risk as worded; moderate confidence only in the narrower point that agreement in multi-agent debate does not establish that the reasoning is sound or faithful, which is already published and should not be briefed as novel. The claims that faithfulness is degrading, that debate specifically worsens it, and that regulators or courts are turning debate traces into compliance artifacts are unverified or unsupported, and the first rests on a contested and possibly misread basis. Suggested reframing: 'Watch item: if organisations use multi-agent debate transcripts as assurance records, consensus could be mistaken for verified reasoning. No evidence of such adoption was found in a limited search.'"
+  }
  }
 }

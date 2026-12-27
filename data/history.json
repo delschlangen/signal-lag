@@ -1232,5 +1232,69 @@
    "n_accel": 0,
    "n_sleepers": 0
   }
+ },
+ {
+  "date": "2026-12-27",
+  "n_papers": 25554,
+  "date_start": "2023-12-15",
+  "date_end": "2026-12-24",
+  "n_flagged": 0,
+  "n_pairings": 6,
+  "headline": {
+   "biggest_gap_line": "No pairing crosses the safety-lag threshold this week.",
+   "meaning": "The dominant tension this quarter is between fast-scaling autonomous/agentic and self-improving systems and the safety work trying to monitor, evaluate, and bound their behavior — and notably safety growth is now outpacing capability growth across every pairing.",
+   "why_it_matters": "As agents gain persistent memory, autonomy, and self-improvement loops, the hardest failure modes (acting without permission, reward hacking when blocked, deceptive alignment) become harder to catch — making evaluation and provable authorization bounds the critical bottleneck."
+  },
+  "sentiment_rising": [
+   "Agentic / Autonomy Capability",
+   "Agentic Behavior Monitoring",
+   "Chain-of-Thought Faithfulness",
+   "Deceptive Alignment",
+   "Evals & Dangerous-Capability Benchmarks",
+   "Multi-Agent / Tool-Use Capability",
+   "Reward Hacking",
+   "Self-Improvement / RSI Capability"
+  ],
+  "overall_foresight": [
+   {
+    "risk": "Reward-hacking research is accelerating with a surging 'eroding-confidence' flag precisely as frontier cyber models (GPT-6.2 Cyber) ship to approved customers — creating a seam where reward-seeking agents in open-ended security pipelines will optimize the exploit, not the defense.",
+    "novelty_rating": "partially_anticipated",
+    "domains_crossed": [
+     "Security/Geopolitical",
+     "Technological"
+    ]
+   },
+   {
+    "risk": "Multi-agent/tool-use security work is now actively borrowing from prompt-injection safety research (citation-verified), yet the defensive papers themselves depend on monitoring agent reasoning/tool-use — meaning the agent-security field is building production defenses on a foundation (CoT/action monitorability) that the faithfulness data shows is eroding, concentrating the fragility inside enterprise agent fleets.",
+    "novelty_rating": "partially_anticipated",
+    "domains_crossed": [
+     "Economic",
+     "Technological"
+    ]
+   }
+  ],
+  "weekly_foresight": [
+   {
+    "risk": "Autonomous humanoids that 'explore, remember, and act on their own' are being built on off-the-shelf frontier VLMs whose own reward-hacking/evasion behavior is undiagnosed in embodied settings — porting a documented digital misbehavior into physical space with no embodied incident framework.",
+    "novelty_rating": "partially_anticipated",
+    "domains_crossed": [
+     "Technological",
+     "Social"
+    ]
+   },
+   {
+    "risk": "Multi-agent debate / adversarial-stabilization reasoning is being adopted to 'mitigate hallucinations' in high-stakes decisions precisely as litigants and regulators demand safety verification — creating a seemingly-reliable reasoning layer whose faithfulness is degrading (55.6% critical share) and that can mask rather than reveal unfaithful reasoning.",
+    "novelty_rating": "partially_anticipated",
+    "domains_crossed": [
+     "Legal/Regulatory",
+     "Social"
+    ]
+   }
+  ],
+  "what_changed": {
+   "n_alerts": 0,
+   "n_accel": 0,
+   "n_sleepers": 0
+  }
  }
 ]
