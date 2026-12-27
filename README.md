@@ -86,7 +86,7 @@ shows a real, published snapshot — never synthetic or demo content. Hosting is
 7. **Research ecosystem** — institutions from Semantic Scholar author affiliations:
    industry-vs-academia split, top and fastest-growing (institution, topic) pairs, plus
    experimental capability→safety **author migration** tracking.
-8. **Weekly Claude analysis** — once per refresh, Claude (`claude-opus-4-8`) reads the
+8. **Monthly Claude analysis** — about once a month, Claude (`claude-opus-4-8`) reads the
    computed metrics + real abstracts and writes the analytical headline, a per-tab read,
    and a *what-it-does / why-it-matters* note per driving paper (baked into the snapshot).
 9. **Foresight layer** (Claude) — the emerging-risk engine, all baked into the snapshot:
@@ -149,7 +149,7 @@ source being down or rate-limited just omits its signal):
   OpenAI, DeepMind, …) as a **capability-leading** signal, shown separately from paper
   velocity since they aren't papers.
 - **Claude (Anthropic API)** *(optional, config-gated)* — not a data source but an
-  **analysis layer**: once per refresh the computed metrics + the real abstracts are
+  **analysis layer**: about once a month the computed metrics + the real abstracts are
   sent to `claude-opus-4-8`, which writes the analytical headline, the per-tab read,
   and the per-paper *what-it-does / why-it-matters*. Baked into the snapshot; fail-soft
   (skipped with no `ANTHROPIC_API_KEY`).
@@ -240,7 +240,7 @@ threshold — both tunable in YAML.
 
 ### 10. Foresight Gap synthesis (the 🔮 tab)
 
-A **second weekly Claude pass** (`claude-opus-4-8`, using the Claude API exactly like the
+A **second Claude pass** (`claude-opus-4-8`, using the Claude API exactly like the
 analysis layer in “Data sources” — same client, same fail-soft, same baked-into-snapshot,
 no page-load calls). Its job is to surface **novel, not-yet-in-the-news risks** that live
 in the **seam between AI research and broader societal forces** — risks no single community
@@ -640,11 +640,16 @@ python -m pytest tests/ -q
   is dropped** from trend math so a mid-quarter refresh doesn't read as a slowdown —
   i.e. divergence/inflections reflect the last *complete* quarter.
 - **The Claude analysis layer needs an API key.** The analytical headline, per-tab
-  reads, and per-paper notes are written by `claude-opus-4-8` once per refresh, only
+  reads, and per-paper notes are written by `claude-opus-4-8` about once a month, only
   when the repo secret `ANTHROPIC_API_KEY` is set (the refresh workflow passes it
   through). Without it the layer is skipped and the dashboard falls back to its
   data-derived templated text — everything else works unchanged. Claude only interprets
   the real metrics and abstracts; it never invents data.
+- **Claude runs monthly, the data weekly.** Between Claude runs the dashboard keeps showing
+  its last analysis, labelled with the date it was written. Each run has a hard $4.50 cap
+  (`signal_lag/analysis/budget.py`); parts that don't fit are skipped. Web searches use
+  `claude-sonnet-5-6` and bulk labelling uses `claude-haiku-5-5`. The critical-sentiment
+  double-check is one of the Claude steps, so critical shares run higher in other weeks.
 - OpenReview papers are dated by submission, so they cluster around venue cycles; their
   review scores are captured but not yet surfaced prominently in the UI.
 

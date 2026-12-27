@@ -7,6 +7,5 @@ Zenodo archive cites all three, so a mismatch is visible in the published record
 
 __version__ = "1.0.0"
 
-#: Sent as the User-Agent by every outbound HTTP client in ``signal_lag.ingest``, so
-#: upstream APIs can identify (and if necessary contact about) the traffic.
-USER_AGENT = "signal-lag/%s (research foresight tool; +https://github.com/delschlangen/signal-lag)" % __version__
+#: Sent as the User-Agent by every outbound HTTP client in ``signal_lag.ingest``.
+USER_AGENT = "signal-lag/%s (research foresight tool)" % __version__

@@ -21,6 +21,8 @@ sys.path.insert(0, str(ROOT))
 
 import json  # noqa: E402
 
+from signal_lag import claude_schedule  # noqa: E402
+from signal_lag.analysis import budget, llm  # noqa: E402
 from signal_lag.config import load_all  # noqa: E402
 from signal_lag.ingest.pipeline import ingest  # noqa: E402
 from signal_lag.snapshot import (  # noqa: E402
@@ -65,6 +67,7 @@ def main(argv=None) -> int:
 
     settings, taxonomy = load_all()
     _apply_env_overrides(settings)
+    llm.configure(settings.analysis or {})
 
     out = ROOT / "data" / "snapshot.json"
     history_path = ROOT / "data" / "history.json"
@@ -140,7 +143,15 @@ def main(argv=None) -> int:
                  "dashboard.", out)
         return 0
 
-    save_snapshot(snapshot, out)
+    # Publish with any missing Claude parts carried over from the last run that had them.
+    # The histories below get the raw ``snapshot``, so old analysis is never re-counted.
+    save_snapshot(claude_schedule.carry_forward(snapshot, load_snapshot(out)), out)
+    spend = budget.get()
+    claude_schedule.record_run(ROOT / "data" / "claude_runs.json",
+                               snapshot["meta"]["refreshed_at"], spend.spent, spend.calls,
+                               spend.refused)
+    log.info("Claude spend this run: $%.2f of $%.2f cap (%d calls, %d skipped by cap, %d failed)",
+             spend.spent, spend.cap, spend.calls, spend.refused, spend.failed)
     # After save_snapshot, snapshot_prev.json is the prior week — diff against it.
     append_history(snapshot, history_path, load_snapshot(out.with_name("snapshot_prev.json")))
     append_risk_register(snapshot, register_path)

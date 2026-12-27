@@ -18,7 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from signal_lag.analysis import context_update  # noqa: E402
+from signal_lag.analysis import context_update, llm  # noqa: E402
+from signal_lag.config import load_all  # noqa: E402
 
 logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s %(name)s %(levelname)s %(message)s",
@@ -44,6 +45,7 @@ def main() -> int:
     if not api_key:
         log.warning("No ANTHROPIC_API_KEY; skipping context update")
         return 0
+    llm.configure(load_all()[0].analysis or {})
     ctx_path = ROOT / "config" / "context.md"
     raw = ctx_path.read_text(encoding="utf-8")
     updated = context_update.update_context(

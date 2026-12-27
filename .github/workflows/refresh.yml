@@ -17,6 +17,10 @@ on:
         description: "Full rebuild (wipe the DB cache and re-ingest everything)"
         type: boolean
         default: false
+      claude:
+        description: "Run the Claude analysis now (costs up to $4.50)"
+        type: boolean
+        default: false
       max_per_period:
         description: "Max papers per arXiv category per quarter"
         default: "150"
@@ -71,6 +75,15 @@ jobs:
              && [ "$(date -u +%-d)" -le 7 ]; then rebuild=true; fi
           echo "rebuild=$rebuild" >> "$GITHUB_OUTPUT"
           echo "Rebuild this run: $rebuild"
+          # Claude costs money, so it runs about once a month (or when asked for by hand).
+          # Other weeks carry its last analysis forward.
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            claude=$(python3 -c "import datetime as d;from signal_lag.claude_schedule import is_due;print(str(is_due('data/claude_runs.json', d.date.today())).lower())")
+          else
+            claude="${{ github.event.inputs.claude }}"
+          fi
+          echo "claude=$claude" >> "$GITHUB_OUTPUT"
+          echo "Claude this run: $claude"
 
       - uses: actions/setup-python@v5
         if: steps.guard.outputs.skip != 'true'
@@ -84,6 +97,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-full.txt
 
+      - name: Update societal context (Claude, monthly)
+        if: steps.guard.outputs.skip != 'true' && steps.guard.outputs.claude == 'true'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SIGNAL_LAG_CLAUDE_BUDGET_USD: "0.90"
+          SIGNAL_LAG_SPEND_FILE: ${{ runner.temp }}/claude_spend.json
+        run: python scripts/update_context.py
+
       - name: Refresh snapshot (real arXiv + OpenAlex)
         if: steps.guard.outputs.skip != 'true'
         env:
@@ -94,7 +116,10 @@ jobs:
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
           # Optional: add repo secret ANTHROPIC_API_KEY to enable the weekly Claude
           # analysis layer (genuine analytical narrative baked into the snapshot).
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ steps.guard.outputs.claude == 'true' && secrets.ANTHROPIC_API_KEY || '' }}
+          # Hard cap for the whole run, including the context step above.
+          SIGNAL_LAG_CLAUDE_BUDGET_USD: "4.50"
+          SIGNAL_LAG_SPEND_FILE: ${{ runner.temp }}/claude_spend.json
         run: |
           FLAGS=""
           if [ "${{ steps.guard.outputs.rebuild }}" = "true" ]; then FLAGS="--fresh"; fi
@@ -121,6 +146,8 @@ jobs:
           [ -f data/benchmark_history.json ] && git add data/benchmark_history.json || true
           [ -f data/citation_history.json ] && git add data/citation_history.json || true
           [ -f data/audit_history.json ] && git add data/audit_history.json || true
+          [ -f data/claude_runs.json ] && git add data/claude_runs.json || true
+          git add config/context.md
           if git diff --cached --quiet; then
             echo "No snapshot changes."
           else

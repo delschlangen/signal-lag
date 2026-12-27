@@ -367,6 +367,24 @@ if len(_llm_missing) >= 2:
         "success. Check the newest **Weekly data refresh** log for `Claude call failed`.",
         icon="⚠️")
 
+# Claude runs about monthly; other weeks show its last analysis, so date it.
+_claude_dates = meta.get("claude_as_of") or {}
+_claude_old = sorted({d for d in _claude_dates.values() if d and d != meta["refreshed_at"]})
+if _claude_old:
+    st.info(
+        f"**Papers and charts are from {meta['refreshed_at']}. Claude's written analysis is "
+        f"from {_claude_old[-1] if len(_claude_old) == 1 else ' and '.join(_claude_old)}.** "
+        "The data refreshes weekly and the analysis about once a month, so the risks, "
+        "incidents and written summaries describe the data as it stood then.",
+        icon="🗓️")
+
+
+def claude_date_note(part: str) -> None:
+    d = _claude_dates.get(part)
+    if d and d != meta["refreshed_at"]:
+        st.caption(f"🗓️ Written {d}, about the papers in that week, not this one.")
+
+
 # Per-tab week-over-week deltas (#39), computed once from the previous snapshot.
 _DELTAS = alerts.tab_deltas(snap, prev)
 
@@ -899,6 +917,7 @@ def render_weekly_summary():
     summ = w.get("summary") or {}
     if summ.get("summary"):
         st.subheader("📝 This week in AI-safety research")
+        claude_date_note("weekly_summary")
         st.markdown(summ["summary"])
         if summ.get("themes"):
             st.markdown("**Themes:** " + " · ".join(summ["themes"]))
@@ -928,6 +947,7 @@ def render_weekly_summary():
     if top:
         st.divider()
         st.subheader("🔮 This week's novel risks")
+        claude_date_note("weekly_foresight")
         st.caption("From the this-week foresight pass — full detail in the **🔮 Foresight "
                    "Gap** tab (switch it to *This week*).")
         for r in top:
@@ -1552,6 +1572,7 @@ def render_foresight_section():
         st.caption("Risks surfaced from **just this week's papers** "
                    f"(last {weekly_block(snap).get('window_days', 7)} days), crossed with the "
                    "societal context. Same web-verification as the overall (quarterly) pass.")
+        claude_date_note("weekly_foresight")
     else:
         fg = get_analysis(snap).get("foresight_gap")
         if weekly_fg:
@@ -2885,8 +2906,8 @@ leading indicator.
 Computed metrics are templated into ranked **BLUF findings**, exportable as a
 markdown brief.
 
-### 9. Weekly Claude analysis
-Once per refresh, the computed metrics **plus the real paper abstracts** are sent
+### 9. Monthly Claude analysis
+About once a month, the computed metrics **plus the real paper abstracts** are sent
 to **Claude** (`claude-opus-4-8`), which returns a genuine analytical read: what the
 widest capability↔safety gap actually *means* and why it matters, a per-tab
 interpretation of the week, and a one-line *what-it-does* / *why-it-matters* for

@@ -1,14 +1,9 @@
-name: Weekly context update
+name: Context update (manual)
 
-# Sunday-evening curation of config/context.md (the societal-context board the
-# foresight synthesis reasons over): a Claude web-search pass corrects stale facts,
-# adds major dated developments, and prunes superseded items — validated so a bad
-# reply never clobbers the file, and committed for human review/revert. Runs 12h
-# before Monday's 06:00 UTC data refresh so that refresh synthesizes on a current board.
+# Manual only: it costs Claude credit. The monthly Claude run in refresh.yml already
+# updates config/context.md, so this is for updating it in between.
 
 on:
-  schedule:
-    - cron: "0 18 * * 0"   # Sundays 18:00 UTC
   workflow_dispatch:
 
 permissions:

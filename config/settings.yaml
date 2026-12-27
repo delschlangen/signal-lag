@@ -215,7 +215,13 @@ analysis:
   # per refresh, boolean labels) runs on this cheaper model; foresight synthesis, novelty
   # verification, scenarios, and plain-language explainers keep the strong model above.
   # Set to null to run everything on the strong model.
-  model_cheap: "claude-haiku-4-5"
+  model_cheap: "claude-haiku-5-5"
+  # Web-search passes (novelty checks, live brief, incidents, context update) and the most
+  # searches any one of them may run. These dominate the bill.
+  model_search: "claude-sonnet-5-6"
+  max_searches: 4
+  # The hard dollar cap per run lives in analysis/budget.py (SIGNAL_LAG_CLAUDE_BUDGET_USD
+  # overrides it). Claude runs about monthly; see claude_schedule.py.
   api_key: null
   # Topic-tagging precision audit (#1): once per refresh, sample tagged papers per topic
   # and LLM-judge each tag (true/partial/false/unclear) on the cheap tier -> per-topic
@@ -285,9 +291,9 @@ analysis:
     # Quality-over-quantity backfill: if fewer than `min_surfaced` risks survive
     # verification (too many came back already-widely-discussed), re-run synthesis for
     # DIFFERENT seams up to `max_rounds` total rounds. Stops early once enough survive.
-    # (Kept at 2: a 3rd round added ~5 min of web-search calls for marginal gain.)
+    # (1 = no backfill round, which keeps the run under its dollar cap.)
     min_surfaced: 3
-    max_rounds: 2
+    max_rounds: 1
   # Step 5 — real-world incident benchmark: cross the upstream research-enablement signal
   # with ACTUAL recent AI-misuse incidents (gathered via Claude web search from the AI
   # Incident Database / OECD / news — the one external-data path that works in CI), tagged
@@ -329,7 +335,7 @@ analysis:
     # This-week foresight is lighter than the overall pass (fewer candidates/rounds).
     max_risks: 3
     min_surfaced: 2
-    max_rounds: 2
+    max_rounds: 1
 
 paths:
   db_path: "data/signal_lag.sqlite"

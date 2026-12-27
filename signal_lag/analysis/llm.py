@@ -15,6 +15,8 @@ import json
 import logging
 import re
 
+from . import budget
+
 log = logging.getLogger("signal_lag.llm")
 
 SYSTEM = (
@@ -99,6 +101,20 @@ def final_text(blocks) -> str:
     )
 
 
+# Web-search passes re-read every result, so they run on a cheaper model with a search cap.
+# Settings override these through ``configure``.
+SEARCH_MODEL = "claude-sonnet-5-6"
+MAX_SEARCHES = 4
+REFUSAL_MODEL = "claude-opus-4-8"
+
+
+def configure(acfg: dict) -> None:
+    """Apply the ``analysis`` settings that every Claude call shares."""
+    global SEARCH_MODEL, MAX_SEARCHES
+    SEARCH_MODEL = acfg.get("model_search") or SEARCH_MODEL
+    MAX_SEARCHES = int(acfg.get("max_searches") or MAX_SEARCHES)
+
+
 def call_claude(
     system: str, user: str, api_key: str | None,
     model: str = "claude-opus-4-8", max_tokens: int = 8000,
@@ -110,6 +126,7 @@ def call_claude(
     there is exactly one client/call pattern. Pass ``tools`` to enable server-side
     tools (e.g. web search); those run on Anthropic's side and the final answer comes
     back as text blocks. Fail-soft: missing key, missing SDK, or any API error -> None.
+    Never sends a call that could push the run past its dollar cap (see ``budget``).
     """
     if not api_key:
         log.info("No ANTHROPIC_API_KEY; skipping LLM call")
@@ -119,19 +136,44 @@ def call_claude(
     except ImportError:
         log.warning("anthropic SDK not installed; skipping LLM call")
         return None
+    searches = 0
+    if tools:
+        model, searches = SEARCH_MODEL, MAX_SEARCHES
+        max_tokens = max(max_tokens, 12000)     # this model's thinking counts as output
+        tools = [{**t, "max_uses": searches} for t in tools]
+    b = budget.get()
+    held = budget.estimate(model, len(system) + len(user), max_tokens, searches)
+    if not b.reserve(held):
+        return None
+    cost, ok = 0.0, False
     try:
-        client = anthropic.Anthropic(api_key=api_key)
+        client = anthropic.Anthropic(api_key=api_key, max_retries=1)
         kwargs = dict(
             model=model, max_tokens=max_tokens, system=system,
             messages=[{"role": "user", "content": user}],
         )
         if tools:
             kwargs["tools"] = tools
+        if model in ("claude-sonnet-5-6", "claude-haiku-5-5"):
+            kwargs["output_config"] = {"effort": "medium" if tools else "low"}
         resp = client.messages.create(**kwargs)
-        return final_text(resp.content)
+        cost, ok = budget.actual(model, resp.usage), True
+        log.info("Claude call: %s, $%.3f, stop=%s", model, cost, resp.stop_reason)
+    except anthropic.APIConnectionError as e:
+        # Includes timeouts: the server may have done (and billed) the work, on each try.
+        cost = held * 2
+        log.warning("Claude call failed, counted as spent: %s", e)
+        return None
     except Exception as e:  # any API failure -> fail soft
         log.warning("Claude call failed: %s", e)
         return None
+    finally:
+        b.settle(held, cost, ok)
+    if resp.stop_reason == "refusal":
+        if model == REFUSAL_MODEL or tools:
+            return None
+        return call_claude(system, user, api_key, REFUSAL_MODEL, max_tokens)
+    return final_text(resp.content)
 
 
 def analyze_weekly(payload: dict, api_key: str | None, model: str = "claude-opus-4-8",
