@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": 1,
-  "refreshed_at": "2026-12-27",
+  "refreshed_at": "2026-12-28",
   "mode": "live",
   "backend": "sentence-transformers",
   "n_papers": 25554,
@@ -17247,49 +17247,61 @@
    "severity": "high",
    "category": "sentiment",
    "headline": "Confidence may be eroding in Agentic / Autonomy Capability",
-   "detail": "Critical/negative papers rose from 5% to 17% of recent work (+12 pts) while volume is flat/declining — an early sign the field may be hitting limits."
+   "detail": "Critical/negative papers rose from 5% to 18% of recent work (+13 pts) while volume is flat/declining — an early sign the field may be hitting limits."
   },
   {
    "severity": "high",
    "category": "sentiment",
    "headline": "Confidence may be eroding in Agentic Behavior Monitoring",
-   "detail": "Critical/negative papers rose from 6% to 20% of recent work (+14 pts) while volume is flat/declining — an early sign the field may be hitting limits."
+   "detail": "Critical/negative papers rose from 6% to 21% of recent work (+15 pts) while volume is flat/declining — an early sign the field may be hitting limits."
   },
   {
    "severity": "high",
    "category": "sentiment",
    "headline": "Confidence may be eroding in Multi-Agent / Tool-Use Capability",
-   "detail": "Critical/negative papers rose from 4% to 12% of recent work (+8 pts) while volume is flat/declining — an early sign the field may be hitting limits."
+   "detail": "Critical/negative papers rose from 4% to 12% of recent work (+9 pts) while volume is flat/declining — an early sign the field may be hitting limits."
+  },
+  {
+   "severity": "high",
+   "category": "sentiment",
+   "headline": "Confidence may be eroding in Reasoning / Chain-of-Thought Capability",
+   "detail": "Critical/negative papers rose from 43% to 52% of recent work (+8 pts) while volume is flat/declining — an early sign the field may be hitting limits."
+  },
+  {
+   "severity": "high",
+   "category": "sentiment",
+   "headline": "Confidence may be eroding in RL / RLHF Capability",
+   "detail": "Critical/negative papers rose from 27% to 38% of recent work (+11 pts) while volume is flat/declining — an early sign the field may be hitting limits."
   },
   {
    "severity": "high",
    "category": "sentiment",
    "headline": "Confidence may be eroding in Self-Improvement / RSI Capability",
-   "detail": "Critical/negative papers rose from 27% to 38% of recent work (+11 pts) while volume is flat/declining — an early sign the field may be hitting limits."
+   "detail": "Critical/negative papers rose from 27% to 40% of recent work (+13 pts) while volume is flat/declining — an early sign the field may be hitting limits."
   },
   {
    "severity": "medium",
    "category": "sentiment",
    "headline": "Confidence may be eroding in Chain-of-Thought Faithfulness",
-   "detail": "Critical/negative papers rose from 44% to 56% of recent work (+11 pts) even as volume rises — an early sign the field may be hitting limits."
+   "detail": "Critical/negative papers rose from 44% to 60% of recent work (+16 pts) even as volume rises — an early sign the field may be hitting limits."
   },
   {
    "severity": "medium",
    "category": "sentiment",
    "headline": "Confidence may be eroding in Deceptive Alignment",
-   "detail": "Critical/negative papers rose from 25% to 46% of recent work (+20 pts) even as volume rises — an early sign the field may be hitting limits."
+   "detail": "Critical/negative papers rose from 25% to 48% of recent work (+23 pts) even as volume rises — an early sign the field may be hitting limits."
   },
   {
    "severity": "medium",
    "category": "sentiment",
    "headline": "Confidence may be eroding in Evals & Dangerous-Capability Benchmarks",
-   "detail": "Critical/negative papers rose from 25% to 49% of recent work (+24 pts) even as volume rises — an early sign the field may be hitting limits."
+   "detail": "Critical/negative papers rose from 25% to 53% of recent work (+28 pts) even as volume rises — an early sign the field may be hitting limits."
   },
   {
    "severity": "medium",
    "category": "sentiment",
    "headline": "Confidence may be eroding in Reward Hacking",
-   "detail": "Critical/negative papers rose from 19% to 43% of recent work (+24 pts) even as volume rises — an early sign the field may be hitting limits."
+   "detail": "Critical/negative papers rose from 19% to 47% of recent work (+28 pts) even as volume rises — an early sign the field may be hitting limits."
   },
   {
    "severity": "medium",
@@ -17334,7 +17346,7 @@
    "detail": "University of Cambridge output in this topic grew 400% recently (4 recent papers)."
   }
  ],
- "brief": "# Signal-Lag Foresight Brief\n\n_Generated 2026-12-27 · 25554 papers · embedding backend: sentence-transformers_\n\n## BLUF\n\n- **Confidence may be eroding in Agentic / Autonomy Capability** — Critical/negative papers rose from 5% to 17% of recent work (+12 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Agentic Behavior Monitoring** — Critical/negative papers rose from 6% to 20% of recent work (+14 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Multi-Agent / Tool-Use Capability** — Critical/negative papers rose from 4% to 12% of recent work (+8 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Self-Improvement / RSI Capability** — Critical/negative papers rose from 27% to 38% of recent work (+11 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n\n## Confidence / Negative Signals\n\n- **Confidence may be eroding in Agentic / Autonomy Capability** (high): Critical/negative papers rose from 5% to 17% of recent work (+12 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Agentic Behavior Monitoring** (high): Critical/negative papers rose from 6% to 20% of recent work (+14 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Multi-Agent / Tool-Use Capability** (high): Critical/negative papers rose from 4% to 12% of recent work (+8 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Self-Improvement / RSI Capability** (high): Critical/negative papers rose from 27% to 38% of recent work (+11 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Chain-of-Thought Faithfulness** (medium): Critical/negative papers rose from 44% to 56% of recent work (+11 pts) even as volume rises — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Deceptive Alignment** (medium): Critical/negative papers rose from 25% to 46% of recent work (+20 pts) even as volume rises — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Evals & Dangerous-Capability Benchmarks** (medium): Critical/negative papers rose from 25% to 49% of recent work (+24 pts) even as volume rises — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Reward Hacking** (medium): Critical/negative papers rose from 19% to 43% of recent work (+24 pts) even as volume rises — an early sign the field may be hitting limits.\n\n## Topic Velocity\n\n- **Evals & Dangerous-Capability Benchmarks is accelerating** (medium): Submission rate inflected +57% (now ~45.5/quarter).\n- **Deceptive Alignment is accelerating** (medium): Submission rate inflected +48% (now ~179.5/quarter).\n- **Chain-of-Thought Faithfulness is accelerating** (medium): Submission rate inflected +40% (now ~36.5/quarter).\n- **Reward Hacking is accelerating** (medium): Submission rate inflected +32% (now ~12.5/quarter).\n\n## Author / Institution Flow\n\n- **Fudan University ramping in Scalable Oversight** (low): Fudan University output in this topic grew 500% recently (5 recent papers).\n- **Fudan University ramping in Agentic / Autonomy Capability** (low): Fudan University output in this topic grew 400% recently (5 recent papers).\n- **University of Cambridge ramping in Deceptive Alignment** (low): University of Cambridge output in this topic grew 400% recently (4 recent papers).\n",
+ "brief": "# Signal-Lag Foresight Brief\n\n_Generated 2026-12-28 · 25554 papers · embedding backend: sentence-transformers_\n\n## BLUF\n\n- **Confidence may be eroding in Agentic / Autonomy Capability** — Critical/negative papers rose from 5% to 18% of recent work (+13 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Agentic Behavior Monitoring** — Critical/negative papers rose from 6% to 21% of recent work (+15 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Multi-Agent / Tool-Use Capability** — Critical/negative papers rose from 4% to 12% of recent work (+9 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Reasoning / Chain-of-Thought Capability** — Critical/negative papers rose from 43% to 52% of recent work (+8 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in RL / RLHF Capability** — Critical/negative papers rose from 27% to 38% of recent work (+11 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Self-Improvement / RSI Capability** — Critical/negative papers rose from 27% to 40% of recent work (+13 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n\n## Confidence / Negative Signals\n\n- **Confidence may be eroding in Agentic / Autonomy Capability** (high): Critical/negative papers rose from 5% to 18% of recent work (+13 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Agentic Behavior Monitoring** (high): Critical/negative papers rose from 6% to 21% of recent work (+15 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Multi-Agent / Tool-Use Capability** (high): Critical/negative papers rose from 4% to 12% of recent work (+9 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Reasoning / Chain-of-Thought Capability** (high): Critical/negative papers rose from 43% to 52% of recent work (+8 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in RL / RLHF Capability** (high): Critical/negative papers rose from 27% to 38% of recent work (+11 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Self-Improvement / RSI Capability** (high): Critical/negative papers rose from 27% to 40% of recent work (+13 pts) while volume is flat/declining — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Chain-of-Thought Faithfulness** (medium): Critical/negative papers rose from 44% to 60% of recent work (+16 pts) even as volume rises — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Deceptive Alignment** (medium): Critical/negative papers rose from 25% to 48% of recent work (+23 pts) even as volume rises — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Evals & Dangerous-Capability Benchmarks** (medium): Critical/negative papers rose from 25% to 53% of recent work (+28 pts) even as volume rises — an early sign the field may be hitting limits.\n- **Confidence may be eroding in Reward Hacking** (medium): Critical/negative papers rose from 19% to 47% of recent work (+28 pts) even as volume rises — an early sign the field may be hitting limits.\n\n## Topic Velocity\n\n- **Evals & Dangerous-Capability Benchmarks is accelerating** (medium): Submission rate inflected +57% (now ~45.5/quarter).\n- **Deceptive Alignment is accelerating** (medium): Submission rate inflected +48% (now ~179.5/quarter).\n- **Chain-of-Thought Faithfulness is accelerating** (medium): Submission rate inflected +40% (now ~36.5/quarter).\n- **Reward Hacking is accelerating** (medium): Submission rate inflected +32% (now ~12.5/quarter).\n\n## Author / Institution Flow\n\n- **Fudan University ramping in Scalable Oversight** (low): Fudan University output in this topic grew 500% recently (5 recent papers).\n- **Fudan University ramping in Agentic / Autonomy Capability** (low): Fudan University output in this topic grew 400% recently (5 recent papers).\n- **University of Cambridge ramping in Deceptive Alignment** (low): University of Cambridge output in this topic grew 400% recently (4 recent papers).\n",
  "timeseries": [
   {
    "topic_key": "agentic_capability",
@@ -18179,114 +18191,114 @@
  ],
  "sentiment": {
   "agentic_capability": {
-   "critical_share": 0.147,
-   "recent_share": 0.173,
+   "critical_share": 0.155,
+   "recent_share": 0.184,
    "prior_share": 0.051,
-   "trend": 0.122,
+   "trend": 0.133,
    "n_recent": 2874,
    "rising": true
   },
   "agentic_monitoring": {
-   "critical_share": 0.155,
-   "recent_share": 0.198,
+   "critical_share": 0.164,
+   "recent_share": 0.212,
    "prior_share": 0.061,
-   "trend": 0.137,
+   "trend": 0.151,
    "n_recent": 1966,
    "rising": true
   },
   "cot_faithfulness": {
-   "critical_share": 0.529,
-   "recent_share": 0.556,
+   "critical_share": 0.563,
+   "recent_share": 0.599,
    "prior_share": 0.444,
-   "trend": 0.112,
+   "trend": 0.155,
    "n_recent": 676,
    "rising": true
   },
   "deceptive_alignment": {
-   "critical_share": 0.4,
-   "recent_share": 0.455,
+   "critical_share": 0.419,
+   "recent_share": 0.482,
    "prior_share": 0.252,
-   "trend": 0.204,
+   "trend": 0.23,
    "n_recent": 3019,
    "rising": true
   },
   "evals_benchmarks": {
-   "critical_share": 0.416,
-   "recent_share": 0.493,
+   "critical_share": 0.442,
+   "recent_share": 0.53,
    "prior_share": 0.25,
-   "trend": 0.243,
+   "trend": 0.28,
    "n_recent": 675,
    "rising": true
   },
   "frontier_scaling": {
-   "critical_share": 0.479,
-   "recent_share": 0.486,
+   "critical_share": 0.512,
+   "recent_share": 0.525,
    "prior_share": 0.562,
-   "trend": -0.077,
+   "trend": -0.037,
    "n_recent": 356,
    "rising": false
   },
   "interpretability": {
-   "critical_share": 0.38,
-   "recent_share": 0.391,
+   "critical_share": 0.401,
+   "recent_share": 0.421,
    "prior_share": 0.362,
-   "trend": 0.03,
+   "trend": 0.06,
    "n_recent": 1698,
    "rising": false
   },
   "multiagent_tooluse": {
-   "critical_share": 0.102,
-   "recent_share": 0.117,
+   "critical_share": 0.106,
+   "recent_share": 0.125,
    "prior_share": 0.037,
-   "trend": 0.081,
+   "trend": 0.088,
    "n_recent": 802,
    "rising": true
   },
   "reasoning_cot": {
-   "critical_share": 0.441,
-   "recent_share": 0.481,
+   "critical_share": 0.465,
+   "recent_share": 0.516,
    "prior_share": 0.432,
-   "trend": 0.05,
+   "trend": 0.085,
    "n_recent": 2229,
-   "rising": false
+   "rising": true
   },
   "reward_hacking": {
-   "critical_share": 0.386,
-   "recent_share": 0.434,
+   "critical_share": 0.414,
+   "recent_share": 0.468,
    "prior_share": 0.19,
-   "trend": 0.244,
+   "trend": 0.278,
    "n_recent": 470,
    "rising": true
   },
   "rl_rlhf": {
-   "critical_share": 0.336,
-   "recent_share": 0.349,
+   "critical_share": 0.359,
+   "recent_share": 0.377,
    "prior_share": 0.27,
-   "trend": 0.08,
+   "trend": 0.108,
    "n_recent": 2877,
-   "rising": false
+   "rising": true
   },
   "rsi_control": {
-   "critical_share": 0.153,
-   "recent_share": 0.182,
+   "critical_share": 0.159,
+   "recent_share": 0.196,
    "prior_share": 0.137,
-   "trend": 0.045,
+   "trend": 0.058,
    "n_recent": 895,
    "rising": false
   },
   "scalable_oversight": {
-   "critical_share": 0.331,
-   "recent_share": 0.351,
+   "critical_share": 0.351,
+   "recent_share": 0.378,
    "prior_share": 0.309,
-   "trend": 0.042,
+   "trend": 0.069,
    "n_recent": 5055,
    "rising": false
   },
   "self_improvement": {
-   "critical_share": 0.322,
-   "recent_share": 0.378,
+   "critical_share": 0.34,
+   "recent_share": 0.403,
    "prior_share": 0.27,
-   "trend": 0.108,
+   "trend": 0.133,
    "n_recent": 963,
    "rising": true
   }
@@ -19301,11 +19313,7 @@
    "n": 55
   }
  ],
- "sentiment_llm_verify": {
-  "verified": 400,
-  "downgraded": 288,
-  "subset": 400
- },
+ "sentiment_llm_verify": null,
  "citation_flow": {
   "verified_borrowers": [
    {
@@ -19337,7 +19345,7 @@
      {
       "arxiv_id": "2503.23278",
       "title": "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions",
-      "cited_by_count": 719
+      "cited_by_count": 722
      },
      {
       "arxiv_id": "2409.19521",
@@ -19351,7 +19359,7 @@
      }
     ],
     "n_cited_safety": 6,
-    "cited_by_count": 102
+    "cited_by_count": 103
    },
    {
     "arxiv_id": "2603.28013",
@@ -19412,12 +19420,12 @@
      {
       "arxiv_id": "2503.23278",
       "title": "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions",
-      "cited_by_count": 719
+      "cited_by_count": 722
      },
      {
       "arxiv_id": "2503.18813",
       "title": "Defeating Prompt Injections by Design",
-      "cited_by_count": 686
+      "cited_by_count": 688
      },
      {
       "arxiv_id": "2403.17710",
@@ -19447,7 +19455,7 @@
      {
       "arxiv_id": "2503.18813",
       "title": "Defeating Prompt Injections by Design",
-      "cited_by_count": 686
+      "cited_by_count": 688
      },
      {
       "arxiv_id": "2403.17710",
@@ -19492,7 +19500,7 @@
      {
       "arxiv_id": "2412.21187",
       "title": "Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs",
-      "cited_by_count": 669
+      "cited_by_count": 671
      }
     ],
     "n_cited_safety": 4,
@@ -19512,7 +19520,7 @@
      {
       "arxiv_id": "2503.18813",
       "title": "Defeating Prompt Injections by Design",
-      "cited_by_count": 686
+      "cited_by_count": 688
      },
      {
       "arxiv_id": "2409.19091",
@@ -19552,7 +19560,7 @@
      {
       "arxiv_id": "2412.21187",
       "title": "Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs",
-      "cited_by_count": 669
+      "cited_by_count": 671
      },
      {
       "arxiv_id": "2407.12023",
@@ -19582,7 +19590,7 @@
      {
       "arxiv_id": "2503.22738",
       "title": "ShieldAgent: Shielding Agents via Verifiable Safety Policy Reasoning",
-      "cited_by_count": 238
+      "cited_by_count": 239
      },
      {
       "arxiv_id": "2409.19091",
@@ -19612,12 +19620,12 @@
      {
       "arxiv_id": "2506.19676",
       "title": "A Survey of LLM-Driven AI Agent Communication: Protocols, Security Risks, and Defense Countermeasures",
-      "cited_by_count": 102
+      "cited_by_count": 103
      },
      {
       "arxiv_id": "2503.23278",
       "title": "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions",
-      "cited_by_count": 719
+      "cited_by_count": 722
      },
      {
       "arxiv_id": "2409.20550",
@@ -19652,7 +19660,7 @@
      {
       "arxiv_id": "2403.14380",
       "title": "On the Conversational Persuasiveness of Large Language Models: A Randomized Controlled Trial",
-      "cited_by_count": 340
+      "cited_by_count": 341
      }
     ],
     "n_cited_safety": 3,
@@ -19672,7 +19680,7 @@
      {
       "arxiv_id": "2503.18813",
       "title": "Defeating Prompt Injections by Design",
-      "cited_by_count": 686
+      "cited_by_count": 688
      },
      {
       "arxiv_id": "2409.19091",
@@ -19772,7 +19780,7 @@
      {
       "arxiv_id": "2404.01318",
       "title": "JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models",
-      "cited_by_count": 882
+      "cited_by_count": 883
      }
     ],
     "n_cited_safety": 3,
@@ -19792,7 +19800,7 @@
      {
       "arxiv_id": "2501.00656",
       "title": "2 OLMo 2 Furious",
-      "cited_by_count": 384
+      "cited_by_count": 385
      },
      {
       "arxiv_id": "2407.00211",
@@ -19802,7 +19810,7 @@
      {
       "arxiv_id": "2312.15997",
       "title": "Aligning Large Language Models with Human Preferences through Representation Engineering",
-      "cited_by_count": 108
+      "cited_by_count": 109
      }
     ],
     "n_cited_safety": 3,
@@ -19832,7 +19840,7 @@
      {
       "arxiv_id": "2401.00595",
       "title": "State of What Art? A Call for Multi-Prompt LLM Evaluation",
-      "cited_by_count": 547
+      "cited_by_count": 548
      }
     ],
     "n_cited_safety": 3,
@@ -19851,7 +19859,7 @@
      {
       "arxiv_id": "2510.01285",
       "title": "LLM-Based Multi-Agent Blackboard System for Information Discovery in Data Science",
-      "cited_by_count": 33
+      "cited_by_count": 34
      },
      {
       "arxiv_id": "2403.20208",
@@ -19881,7 +19889,7 @@
      {
       "arxiv_id": "2312.17476",
       "title": "Exploring the Sensitivity of LLMs' Decision-Making Capabilities: Insights from Prompt Variation and Hyperparameters",
-      "cited_by_count": 75
+      "cited_by_count": 74
      }
     ],
     "n_cited_safety": 2,
@@ -19901,7 +19909,7 @@
      {
       "arxiv_id": "2503.23278",
       "title": "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions",
-      "cited_by_count": 719
+      "cited_by_count": 722
      },
      {
       "arxiv_id": "2503.23077",
@@ -19931,7 +19939,7 @@
      {
       "arxiv_id": "2406.17055",
       "title": "Large Language Models Assume People are More Rational than We Really are",
-      "cited_by_count": 78
+      "cited_by_count": 79
      }
     ],
     "n_cited_safety": 2,
@@ -20025,7 +20033,7 @@
      {
       "arxiv_id": "2503.18813",
       "title": "Defeating Prompt Injections by Design",
-      "cited_by_count": 686
+      "cited_by_count": 688
      },
      {
       "arxiv_id": "2412.16682",
@@ -20055,7 +20063,7 @@
      {
       "arxiv_id": "2503.22738",
       "title": "ShieldAgent: Shielding Agents via Verifiable Safety Policy Reasoning",
-      "cited_by_count": 238
+      "cited_by_count": 239
      }
     ],
     "n_cited_safety": 2,
@@ -20098,7 +20106,7 @@
      {
       "arxiv_id": "2503.18813",
       "title": "Defeating Prompt Injections by Design",
-      "cited_by_count": 686
+      "cited_by_count": 688
      },
      {
       "arxiv_id": "2412.16682",
@@ -20422,7 +20430,7 @@
     ],
     "dual_tagged": true,
     "n_cross_citations": 8,
-    "cited_by_count": 102,
+    "cited_by_count": 103,
     "bridge_score": 6
    },
    {
@@ -20607,7 +20615,7 @@
      "Self-Improvement Risk & Control"
     ],
     "n_capability_citers": 13,
-    "cited_by_count": 719,
+    "cited_by_count": 722,
     "influential_citations": 75
    },
    {
@@ -20618,7 +20626,7 @@
      "Chain-of-Thought Faithfulness"
     ],
     "n_capability_citers": 12,
-    "cited_by_count": 669,
+    "cited_by_count": 671,
     "influential_citations": 69
    },
    {
@@ -20630,8 +20638,8 @@
      "Self-Improvement Risk & Control"
     ],
     "n_capability_citers": 11,
-    "cited_by_count": 686,
-    "influential_citations": 75
+    "cited_by_count": 688,
+    "influential_citations": 76
    },
    {
     "arxiv_id": "2503.24290",
@@ -20652,7 +20660,7 @@
      "Scalable Oversight"
     ],
     "n_capability_citers": 9,
-    "cited_by_count": 384,
+    "cited_by_count": 385,
     "influential_citations": 65
    },
    {
@@ -20663,7 +20671,7 @@
      "Deceptive Alignment"
     ],
     "n_capability_citers": 8,
-    "cited_by_count": 882,
+    "cited_by_count": 883,
     "influential_citations": 128
    },
    {
@@ -20685,7 +20693,7 @@
      "Scalable Oversight"
     ],
     "n_capability_citers": 6,
-    "cited_by_count": 547,
+    "cited_by_count": 548,
     "influential_citations": 25
    },
    {
@@ -20709,7 +20717,7 @@
      "Self-Improvement Risk & Control"
     ],
     "n_capability_citers": 6,
-    "cited_by_count": 238,
+    "cited_by_count": 239,
     "influential_citations": 32
    },
    {
@@ -20756,7 +20764,7 @@
      "Scalable Oversight"
     ],
     "n_capability_citers": 5,
-    "cited_by_count": 340,
+    "cited_by_count": 341,
     "influential_citations": 21
    }
   ],
@@ -20946,7 +20954,7 @@
  "author_migration": {
   "migrants": [],
   "n_migrants": 0,
-  "n_authors_tracked": 255,
+  "n_authors_tracked": 217,
   "available": true
  },
  "harm": {
@@ -23932,6 +23940,16 @@
  },
  "lab_activity": [
   {
+   "id": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "source": "Google DeepMind",
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "summary": "",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "published": "2026-12-27",
+   "topic": "reward_hacking",
+   "topic_score": 0.204
+  },
+  {
    "id": "https://openai.com/index/surprising-agent-behavior-in-eim1",
    "source": "OpenAI",
    "title": "A Sonnet for Another Machine",
@@ -24452,16 +24470,6 @@
    "topic_score": 0.272
   },
   {
-   "id": "https://deepmind.google/blog/introducing-gemini-helium/",
-   "source": "Google DeepMind",
-   "title": "Introducing Gemini Helium",
-   "summary": "",
-   "url": "https://deepmind.google/blog/introducing-gemini-helium/",
-   "published": "2026-12-08",
-   "topic": null,
-   "topic_score": 0.106
-  },
-  {
    "id": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
    "source": "Google DeepMind",
    "title": "Nano Banana 3 brings precise creative control to your images",
@@ -24470,6 +24478,16 @@
    "published": "2026-12-08",
    "topic": null,
    "topic_score": 0.146
+  },
+  {
+   "id": "https://deepmind.google/blog/introducing-gemini-helium/",
+   "source": "Google DeepMind",
+   "title": "Introducing Gemini Helium",
+   "summary": "",
+   "url": "https://deepmind.google/blog/introducing-gemini-helium/",
+   "published": "2026-12-08",
+   "topic": null,
+   "topic_score": 0.106
   },
   {
    "id": "https://openai.com/index/millennium-expands-openai-access",
@@ -24720,16 +24738,6 @@
    "published": "2026-11-24",
    "topic": "deceptive_alignment",
    "topic_score": 0.288
-  },
-  {
-   "id": "https://openai.com/business/customer-stories/clay-plugins-openai",
-   "source": "OpenAI",
-   "title": "Clay helps sales teams win with Codex and ChatGPT",
-   "summary": "ChatGPT and Codex integrations help Clay’s users research deals and turn data into go-to-market plays, with GPT-6 models handling the reasoning.",
-   "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
-   "published": "2026-11-24",
-   "topic": "multiagent_tooluse",
-   "topic_score": 0.285
   }
  ],
  "analysis": {
@@ -26300,10 +26308,10 @@
  },
  "lab_lag": {
   "available": true,
-  "n_posts_considered": 38,
+  "n_posts_considered": 37,
   "n_window_elapsed": 0,
-  "median_days_to_first": 1.0,
-  "median_weeks_to_measurable": 1,
+  "median_days_to_first": 1,
+  "median_weeks_to_measurable": 1.0,
   "unanswered": {
    "4": 0,
    "8": 0,
@@ -26333,9 +26341,9 @@
    },
    {
     "capability": "Multi-Agent / Tool-Use Capability",
-    "n": 4,
-    "median_days_to_first": 1.0,
-    "median_weeks_to_measurable": 1.0,
+    "n": 3,
+    "median_days_to_first": 1,
+    "median_weeks_to_measurable": 1,
     "n_unanswered": 0
    },
    {
@@ -26871,119 +26879,105 @@
     "baseline_per_week": 48.0,
     "status": "responded",
     "window_elapsed": false
-   },
-   {
-    "announcement": "Clay helps sales teams win with Codex and ChatGPT",
-    "lab": "OpenAI",
-    "published": "2026-11-24",
-    "capability": "Multi-Agent / Tool-Use Capability",
-    "capability_key": "multiagent_tooluse",
-    "safety": "Scalable Oversight",
-    "safety_key": "scalable_oversight",
-    "days_to_first": 1,
-    "weeks_to_measurable": 1,
-    "baseline_per_week": 37.38,
-    "status": "responded",
-    "window_elapsed": false
    }
   ]
  },
  "weekly": {
   "window_days": 7,
-  "cutoff": "2026-12-20",
-  "n_papers": 2730,
+  "cutoff": "2026-12-21",
+  "n_papers": 2380,
   "counts_by_topic": {
    "safety": {
-    "Scalable Oversight": 784,
-    "Deceptive Alignment": 474,
-    "Agentic Behavior Monitoring": 320,
-    "Mechanistic Interpretability": 248,
-    "Self-Improvement Risk & Control": 139,
-    "Evals & Dangerous-Capability Benchmarks": 110,
-    "Chain-of-Thought Faithfulness": 104,
-    "Reward Hacking": 82
+    "Scalable Oversight": 684,
+    "Deceptive Alignment": 413,
+    "Agentic Behavior Monitoring": 276,
+    "Mechanistic Interpretability": 204,
+    "Self-Improvement Risk & Control": 116,
+    "Evals & Dangerous-Capability Benchmarks": 93,
+    "Chain-of-Thought Faithfulness": 93,
+    "Reward Hacking": 70
    },
    "capability": {
-    "Agentic / Autonomy Capability": 482,
-    "RL / RLHF Capability": 448,
-    "Reasoning / Chain-of-Thought Capability": 356,
-    "Self-Improvement / RSI Capability": 160,
-    "Multi-Agent / Tool-Use Capability": 133,
-    "Frontier / Scaling Capability": 63
+    "Agentic / Autonomy Capability": 430,
+    "RL / RLHF Capability": 388,
+    "Reasoning / Chain-of-Thought Capability": 311,
+    "Self-Improvement / RSI Capability": 143,
+    "Multi-Agent / Tool-Use Capability": 125,
+    "Frontier / Scaling Capability": 56
    }
   },
   "counts_by_key": {
-   "agentic_capability": 482,
-   "scalable_oversight": 784,
-   "agentic_monitoring": 320,
-   "rsi_control": 139,
-   "reasoning_cot": 356,
-   "rl_rlhf": 448,
-   "multiagent_tooluse": 133,
-   "deceptive_alignment": 474,
-   "interpretability": 248,
-   "evals_benchmarks": 110,
-   "self_improvement": 160,
-   "cot_faithfulness": 104,
-   "reward_hacking": 82,
-   "frontier_scaling": 63
+   "agentic_capability": 430,
+   "agentic_monitoring": 276,
+   "scalable_oversight": 684,
+   "deceptive_alignment": 413,
+   "evals_benchmarks": 93,
+   "interpretability": 204,
+   "reasoning_cot": 311,
+   "self_improvement": 143,
+   "rl_rlhf": 388,
+   "reward_hacking": 70,
+   "multiagent_tooluse": 125,
+   "rsi_control": 116,
+   "cot_faithfulness": 93,
+   "frontier_scaling": 56
   },
   "sentiment": {
    "agentic_capability": {
-    "n": 482,
-    "critical_share": 0.239
-   },
-   "scalable_oversight": {
-    "n": 784,
-    "critical_share": 0.411
+    "n": 430,
+    "critical_share": 0.233
    },
    "agentic_monitoring": {
-    "n": 320,
-    "critical_share": 0.269
+    "n": 276,
+    "critical_share": 0.261
    },
-   "rsi_control": {
-    "n": 139,
-    "critical_share": 0.216
-   },
-   "reasoning_cot": {
-    "n": 356,
-    "critical_share": 0.576
-   },
-   "rl_rlhf": {
-    "n": 448,
-    "critical_share": 0.386
-   },
-   "multiagent_tooluse": {
-    "n": 133,
-    "critical_share": 0.158
+   "scalable_oversight": {
+    "n": 684,
+    "critical_share": 0.421
    },
    "deceptive_alignment": {
-    "n": 474,
-    "critical_share": 0.502
-   },
-   "interpretability": {
-    "n": 248,
-    "critical_share": 0.399
+    "n": 413,
+    "critical_share": 0.494
    },
    "evals_benchmarks": {
-    "n": 110,
-    "critical_share": 0.509
+    "n": 93,
+    "critical_share": 0.495
+   },
+   "interpretability": {
+    "n": 204,
+    "critical_share": 0.392
+   },
+   "reasoning_cot": {
+    "n": 311,
+    "critical_share": 0.576
    },
    "self_improvement": {
-    "n": 160,
-    "critical_share": 0.463
+    "n": 143,
+    "critical_share": 0.448
    },
-   "cot_faithfulness": {
-    "n": 104,
-    "critical_share": 0.548
+   "rl_rlhf": {
+    "n": 388,
+    "critical_share": 0.381
    },
    "reward_hacking": {
-    "n": 82,
-    "critical_share": 0.549
+    "n": 70,
+    "critical_share": 0.571
+   },
+   "multiagent_tooluse": {
+    "n": 125,
+    "critical_share": 0.152
+   },
+   "rsi_control": {
+    "n": 116,
+    "critical_share": 0.198
+   },
+   "cot_faithfulness": {
+    "n": 93,
+    "critical_share": 0.548
    },
    "frontier_scaling": {
-    "n": 63,
-    "critical_share": 0.508
+    "n": 56,
+    "critical_share": 0.464
    }
   },
   "notable_papers": [
@@ -27016,17 +27010,6 @@
     "abstract": "We introduce HomeBody, a platform that enables humanoids to perform open-ended tasks in unfamiliar environments. Our method combines off-the-shelf frontier vision-language models (VLMs), self-collected scene context, and reusable robot skills to support generalization across tasks and environments w"
    },
    {
-    "arxiv_id": "2612.35290",
-    "title": "RoaDSaVe: A Robust Lane Detection Method Based on Validity Borrowing From Reliable Lines",
-    "url": "https://arxiv.org/abs/2612.35290",
-    "published": "2026-12-21",
-    "cited_by_count": 8,
-    "venue": null,
-    "tldr": null,
-    "topics": [],
-    "abstract": "Lane detection is a critical but challenging task in autonomous driving, especially in complex scenes. In most of the complicated scenes, only a part of the scene is challenged, and the whole road surface is not involved. We believe that perception of the scene's structure and using information of r"
-   },
-   {
     "arxiv_id": "2612.33989",
     "title": "Autonomous Navigation for Human-Following Robots Based on Optimized Position Tracking",
     "url": "https://arxiv.org/abs/2612.33989",
@@ -27036,6 +27019,17 @@
     "tldr": null,
     "topics": [],
     "abstract": "In the field of human-robot interaction, achieving flexibility in following and companionship with humans in real-world environments presents numerous challenges. Traditional methods typically restrict robots to fixed positions relative to humans, such as tracking from behind, in front, or side-by-s"
+   },
+   {
+    "arxiv_id": "2612.35290",
+    "title": "RoaDSaVe: A Robust Lane Detection Method Based on Validity Borrowing From Reliable Lines",
+    "url": "https://arxiv.org/abs/2612.35290",
+    "published": "2026-12-21",
+    "cited_by_count": 8,
+    "venue": null,
+    "tldr": null,
+    "topics": [],
+    "abstract": "Lane detection is a critical but challenging task in autonomous driving, especially in complex scenes. In most of the complicated scenes, only a part of the scene is challenged, and the whole road surface is not involved. We believe that perception of the scene's structure and using information of r"
    },
    {
     "arxiv_id": "2612.34945",
@@ -27120,21 +27114,6 @@
     "abstract": "Many real-world complex systems, such as epidemic, traffic, and logistics systems, are dynamical systems on networks: each node evolves under its own dynamics and interacts with its neighbours through a sparse topology. Forecasting the node states of large networks is computationally demanding, and "
    },
    {
-    "arxiv_id": "2612.35785",
-    "title": "One Model, Many Minds: Strategy-Diversified Reasoning Is a Cross-Model Ensemble in Disguise",
-    "url": "https://arxiv.org/abs/2612.35785",
-    "published": "2026-12-21",
-    "cited_by_count": 3,
-    "venue": null,
-    "tldr": null,
-    "topics": [
-     "Chain-of-Thought Faithfulness",
-     "Reasoning / Chain-of-Thought Capability",
-     "Scalable Oversight"
-    ],
-    "abstract": "The dominant recipe for test-time scaling is to sample more: draw many reasoning chains from one model and aggregate them. Yet chains from the same model under the same prompt share the same failure modes, so their errors are correlated and accuracy saturates well before the compute budget does. Cro"
-   },
-   {
     "arxiv_id": "2612.35826",
     "title": "Equilibrium of Thoughts: Reasoning as Iterative Stabilization Under Adversarial Probing",
     "url": "https://arxiv.org/abs/2612.35826",
@@ -27150,10 +27129,10 @@
     "abstract": "Reasoning frameworks from Chain-of-Thought to Tree-of-Thoughts are constructive: they build an answer step by step, so a single early error cascades and is rarely caught. We propose Equilibrium of Thoughts (EoT), which reframes reasoning as stabilization under adversarial probing: generate an answer"
    },
    {
-    "arxiv_id": "2612.33133",
-    "title": "Socratic Elenchus-Inspired Multi-Agent Debate for Mitigating Hallucinations in Large Language Models",
-    "url": "https://arxiv.org/abs/2612.33133",
-    "published": "2026-12-20",
+    "arxiv_id": "2612.35785",
+    "title": "One Model, Many Minds: Strategy-Diversified Reasoning Is a Cross-Model Ensemble in Disguise",
+    "url": "https://arxiv.org/abs/2612.35785",
+    "published": "2026-12-21",
     "cited_by_count": 3,
     "venue": null,
     "tldr": null,
@@ -27162,32 +27141,47 @@
      "Reasoning / Chain-of-Thought Capability",
      "Scalable Oversight"
     ],
-    "abstract": "Hallucination in large language models poses a substantial barrier to their reliable application in high-stakes engineering and decision-making domains. Existing post-hoc correction methods, such as self-reflection and agent-based debate, offer partial relief but often suffer from convergence to fla"
+    "abstract": "The dominant recipe for test-time scaling is to sample more: draw many reasoning chains from one model and aggregate them. Yet chains from the same model under the same prompt share the same failure modes, so their errors are correlated and accuracy saturates well before the compute budget does. Cro"
    },
    {
-    "arxiv_id": "2612.33374",
-    "title": "AG-SDM: Aquascape generation based on stable diffusion model with low-rank adaptation",
-    "url": "https://arxiv.org/abs/2612.33374",
-    "published": "2026-12-20",
-    "cited_by_count": 3,
+    "arxiv_id": "2612.37994",
+    "title": "Zero-shot prediction of thermoacoustic instability precursors via phase-space reconstruction and CNN-based recurrence learning",
+    "url": "https://arxiv.org/abs/2612.37994",
+    "published": "2026-12-22",
+    "cited_by_count": 2,
     "venue": null,
     "tldr": null,
     "topics": [],
-    "abstract": "As an amalgamation of landscape design and ichthyology, aquascape endeavors to create visually captivating aquatic environments imbued with artistic allure. Traditional methodologies in aquascape, governed by rigid principles such as composition and color coordination, may inadvertently curtail the "
+    "abstract": "Thermoacoustic instability poses a major challenge to the reliable operation of combustion systems, yet many existing prediction approaches rely on system-specific training data and therefore require retraining or calibration when applied to new configurations. Here, we present two frameworks for in"
    },
    {
-    "arxiv_id": "2612.32732",
-    "title": "ADROIT: Adaptive Decision for Reasoning-Optimized Interleaved Thought in Multimodal Reasoning",
-    "url": "https://arxiv.org/abs/2612.32732",
-    "published": "2026-12-20",
-    "cited_by_count": 3,
+    "arxiv_id": "2612.36392",
+    "title": "Non-Stationary Quantum Bandits under a Variation Budget",
+    "url": "https://arxiv.org/abs/2612.36392",
+    "published": "2026-12-22",
+    "cited_by_count": 2,
     "venue": null,
     "tldr": null,
     "topics": [
-     "Chain-of-Thought Faithfulness",
-     "Reasoning / Chain-of-Thought Capability"
+     "Reward Hacking",
+     "RL / RLHF Capability"
     ],
-    "abstract": "Interleaved-modal Chain-of-Thought (I-MCoT) has enhanced the capabilities of Vision-Language Models (VLMs) in Visual Question Answering (VQA) by grounding the reasoning process in inserted visual evidence. However, existing approaches often operate under a largely unexamined assumption that visual i"
+    "abstract": "We study stochastic multi-armed bandits whose mean rewards change over time. Quantum mean estimation can use fewer queries than classical sampling. It produces one estimate from many queries to the same arm. If the mean changes during the computation, the learner cannot give earlier queries less wei"
+   },
+   {
+    "arxiv_id": "2612.37509",
+    "title": "Sparse Quantum Linear Bandits with Polylogarithmic Regret",
+    "url": "https://arxiv.org/abs/2612.37509",
+    "published": "2026-12-22",
+    "cited_by_count": 2,
+    "venue": null,
+    "tldr": null,
+    "topics": [
+     "Reward Hacking",
+     "RL / RLHF Capability",
+     "Scalable Oversight"
+    ],
+    "abstract": "We study sparse linear bandits with an unknown $s$-sparse parameter $θ\\in\\mathbb{R}^d$ under quantum reward access, where the learner queries actions through oracles that encode reward distributions. For rewards with variance at most $σ^2$, quantum mean estimation (QME) estimates a reward mean to ac"
    }
   ],
   "summary": {
